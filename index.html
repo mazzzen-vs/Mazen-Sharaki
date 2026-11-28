@@ -1,0 +1,4159 @@
+<!doctype html>
+<html class="dark scroll-smooth" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <meta content="web_standard" name="shell-type" />
+    <title>Mazen Sharaki | Firmware &amp; Full-Stack Architect</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
+      rel="stylesheet"
+    />
+    <style>
+      @layer base {
+        html {
+          scroll-padding-top: 5.5rem;
+        }
+        html,
+        body {
+          margin: 0;
+          padding: 0;
+        }
+        body {
+          overscroll-behavior: none;
+        }
+        main > :first-child {
+          margin-top: 0 !important;
+        }
+        main > :last-child {
+          margin-bottom: 0 !important;
+        }
+      }
+      ::-webkit-scrollbar {
+        display: none;
+      }
+      @keyframes beacon-pulse {
+        0%,
+        100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 0.4;
+          transform: scale(1.25);
+        }
+      }
+      .animate-beacon {
+        animation: beacon-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+      }
+    </style>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "tertiary-fixed": "#ffddb8",
+              "on-secondary-container": "#00424e",
+              "on-surface": "#dae2fd",
+              "on-secondary-fixed-variant": "#004e5c",
+              "inverse-on-surface": "#283044",
+              "surface-variant": "#2d3449",
+              "inverse-primary": "#006c49",
+              "error-container": "#93000a",
+              "on-secondary-fixed": "#001f26",
+              secondary: "#4cd7f6",
+              "secondary-container": "#03b5d3",
+              "secondary-fixed": "#acedff",
+              surface: "#0b1326",
+              "surface-container": "#171f33",
+              "on-primary-fixed-variant": "#005236",
+              "primary-container": "#10b981",
+              "on-surface-variant": "#bbcabf",
+              outline: "#86948a",
+              "outline-variant": "#3c4a42",
+              background: "#0b1326",
+              "on-tertiary": "#472a00",
+              "surface-dim": "#0b1326",
+              "tertiary-fixed-dim": "#ffb95f",
+              "primary-fixed-dim": "#4edea3",
+              "inverse-surface": "#dae2fd",
+              "secondary-fixed-dim": "#4cd7f6",
+              "surface-container-highest": "#2d3449",
+              "on-tertiary-fixed-variant": "#653e00",
+              "on-secondary": "#003640",
+              "surface-container-lowest": "#060e20",
+              primary: "#4edea3",
+              "on-background": "#dae2fd",
+              error: "#ffb4ab",
+              "on-primary-container": "#00422b",
+              "primary-fixed": "#6ffbbe",
+              "on-tertiary-fixed": "#2a1700",
+              tertiary: "#ffb95f",
+              "on-primary-fixed": "#002113",
+              "on-primary": "#003824",
+              "on-tertiary-container": "#523200",
+              "on-error-container": "#ffdad6",
+              "on-error": "#690005",
+              "surface-container-high": "#222a3d",
+              "surface-bright": "#31394d",
+              "surface-container-low": "#131b2e",
+              "surface-tint": "#4edea3",
+              "tertiary-container": "#e29100",
+            },
+            borderRadius: {
+              DEFAULT: "0.125rem",
+              lg: "0.25rem",
+              xl: "0.5rem",
+              full: "0.75rem",
+            },
+            spacing: {
+              "space-sm": "0.5rem",
+              "space-md": "1rem",
+              "gutter-sm": "1rem",
+              "space-xl": "2.5rem",
+              "space-lg": "1.5rem",
+              "space-2xl": "4rem",
+              gutter: "1.5rem",
+              margin: "2rem",
+              "margin-mobile": "1rem",
+              "space-xs": "0.25rem",
+            },
+            fontFamily: {
+              "display-mobile": ["Plus Jakarta Sans"],
+              "telemetry-data": ["JetBrains Mono"],
+              "headline-sm": ["Plus Jakarta Sans"],
+              "label-caps": ["JetBrains Mono"],
+              "body-lg": ["Plus Jakarta Sans"],
+              "headline-lg-mobile": ["Plus Jakarta Sans"],
+              "code-terminal": ["JetBrains Mono"],
+              "headline-lg": ["Plus Jakarta Sans"],
+              display: ["Plus Jakarta Sans"],
+              "headline-md": ["Plus Jakarta Sans"],
+              "body-md": ["Plus Jakarta Sans"],
+              "body-sm": ["Plus Jakarta Sans"],
+            },
+            fontSize: {
+              "display-mobile": [
+                "36px",
+                {
+                  lineHeight: "44px",
+                  letterSpacing: "-0.02em",
+                  fontWeight: "800",
+                },
+              ],
+              "telemetry-data": [
+                "12px",
+                {
+                  lineHeight: "16px",
+                  letterSpacing: "0.04em",
+                  fontWeight: "500",
+                },
+              ],
+              "headline-sm": [
+                "18px",
+                { lineHeight: "26px", letterSpacing: "0em", fontWeight: "600" },
+              ],
+              "label-caps": [
+                "11px",
+                {
+                  lineHeight: "16px",
+                  letterSpacing: "0.08em",
+                  fontWeight: "600",
+                },
+              ],
+              "body-lg": ["18px", { lineHeight: "28px", fontWeight: "400" }],
+              "headline-lg-mobile": [
+                "28px",
+                {
+                  lineHeight: "36px",
+                  letterSpacing: "-0.01em",
+                  fontWeight: "700",
+                },
+              ],
+              "code-terminal": [
+                "14px",
+                {
+                  lineHeight: "22px",
+                  letterSpacing: "-0.01em",
+                  fontWeight: "500",
+                },
+              ],
+              "headline-lg": [
+                "40px",
+                {
+                  lineHeight: "48px",
+                  letterSpacing: "-0.02em",
+                  fontWeight: "700",
+                },
+              ],
+              display: [
+                "56px",
+                {
+                  lineHeight: "64px",
+                  letterSpacing: "-0.03em",
+                  fontWeight: "800",
+                },
+              ],
+              "headline-md": [
+                "24px",
+                {
+                  lineHeight: "32px",
+                  letterSpacing: "-0.01em",
+                  fontWeight: "600",
+                },
+              ],
+              "body-md": ["15px", { lineHeight: "24px", fontWeight: "400" }],
+              "body-sm": ["13px", { lineHeight: "20px", fontWeight: "400" }],
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body
+    class="bg-surface font-body-md text-body-md text-on-surface min-h-screen selection:bg-primary-container selection:text-on-primary-container"
+  >
+    <header
+      class="fixed top-0 left-0 right-0 z-50 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.25)]"
+    >
+      <div
+        class="h-20 w-full max-w-[1440px] mx-auto px-margin-mobile md:px-margin flex items-center justify-between gap-space-md"
+      >
+        <div class="flex items-center gap-space-md">
+          <img
+            alt="SiliconCode Brand Logo"
+            class="h-8 w-auto object-contain"
+            src="./assets/logo.svg"
+          />
+          <div class="flex flex-col">
+            <div class="flex items-center gap-space-sm">
+              <span
+                class="font-headline-sm text-headline-sm text-on-surface tracking-tight"
+                >Mazen Sharaki</span
+              >
+              <span
+                class="hidden lg:inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-surface-container-high"
+              >
+                <span
+                  class="w-1.5 h-1.5 rounded-full bg-primary animate-beacon"
+                ></span>
+                <span
+                  class="font-label-caps text-label-caps text-primary uppercase"
+                  >Available for Projects</span
+                >
+              </span>
+            </div>
+            <span
+              class="font-code-terminal text-telemetry-data text-on-surface-variant"
+              >Firmware &amp; Full-Stack Architect</span
+            >
+          </div>
+        </div>
+
+        <!-- Desktop Navigation -->
+        <nav
+          class="hidden xl:flex items-center gap-space-xs p-1 rounded-xl bg-surface-container-low"
+          data-active-classes="bg-primary-container text-on-primary-container font-semibold rounded-lg shadow-[0_0_12px_rgba(78,222,163,0.35)]"
+          id="main-nav"
+        >
+          <a
+            aria-current="page"
+            class="px-3 py-1.5 transition-all bg-primary-container text-on-primary-container font-semibold rounded-lg shadow-[0_0_12px_rgba(78,222,163,0.35)]"
+            data-path="overview"
+            href="#overview"
+            >Overview</a
+          >
+          <a
+            class="px-3 py-1.5 rounded-lg text-on-surface-variant font-code-terminal text-code-terminal hover:bg-surface-container-high hover:text-on-surface transition-all"
+            data-path="skills-matrix"
+            href="#skills-matrix"
+            >Skills Matrix</a
+          >
+          <a
+            class="px-3 py-1.5 rounded-lg text-on-surface-variant font-code-terminal text-code-terminal hover:bg-surface-container-high hover:text-on-surface transition-all"
+            data-path="projects"
+            href="#projects"
+            >Projects</a
+          >
+          <a
+            class="px-3 py-1.5 rounded-lg text-on-surface-variant font-code-terminal text-code-terminal hover:bg-surface-container-high hover:text-on-surface transition-all"
+            data-path="lab-telemetry"
+            href="#lab-telemetry"
+            >Lab Telemetry</a
+          >
+          <a
+            class="px-3 py-1.5 rounded-lg text-on-surface-variant font-code-terminal text-code-terminal hover:bg-surface-container-high hover:text-on-surface transition-all"
+            data-path="experience"
+            href="#experience"
+            >Experience</a
+          >
+          <a
+            class="px-3 py-1.5 rounded-lg text-on-surface-variant font-code-terminal text-code-terminal hover:bg-surface-container-high hover:text-on-surface transition-all"
+            data-path="contact"
+            href="#contact"
+            >Contact</a
+          >
+        </nav>
+
+        <!-- Header Actions -->
+        <div class="flex items-center gap-space-sm">
+          <div class="hidden sm:flex items-center gap-space-xs">
+            <a
+              aria-label="Featured Case Studies"
+              class="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors"
+              href="#projects"
+            >
+              <span class="material-symbols-outlined text-[18px]">code</span>
+            </a>
+            <a
+              aria-label="Experience Timeline"
+              class="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors"
+              href="#experience"
+            >
+              <span class="material-symbols-outlined text-[18px]">hub</span>
+            </a>
+          </div>
+          <button
+            class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-container-high shadow-[0_0_16px_rgba(76,215,246,0.2)] text-secondary hover:bg-surface-bright hover:text-on-surface transition-all"
+            id="header-terminal-btn"
+            type="button"
+          >
+            <span class="material-symbols-outlined text-[16px]">terminal</span>
+            <span
+              class="font-label-caps text-label-caps uppercase hidden sm:inline"
+              >Terminal</span
+            >
+          </button>
+          <img
+            alt="Mazen Sharaki"
+            class="w-8 h-8 rounded-full object-cover ring-2 ring-primary/30"
+            src="./assets/the%20real%20avatar.jpg"
+          />
+          <button
+            aria-controls="mobile-nav"
+            aria-expanded="false"
+            aria-label="Toggle navigation menu"
+            class="xl:hidden w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors"
+            id="mobile-menu-btn"
+            type="button"
+          >
+            <span
+              class="material-symbols-outlined text-[20px]"
+              id="mobile-menu-icon"
+              >menu</span
+            >
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile / Tablet Navigation Drawer -->
+      <nav
+        aria-label="Mobile Navigation"
+        class="hidden xl:hidden bg-surface-container-low/95 backdrop-blur-xl border-t border-surface-container-high px-margin-mobile md:px-margin py-space-sm"
+        id="mobile-nav"
+      >
+        <div class="flex flex-col gap-1 font-code-terminal text-code-terminal">
+          <a
+            class="mobile-nav-link px-3 py-2 rounded-lg bg-primary-container text-on-primary-container font-semibold"
+            data-path="overview"
+            href="#overview"
+            >Overview</a
+          >
+          <a
+            class="mobile-nav-link px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface"
+            data-path="skills-matrix"
+            href="#skills-matrix"
+            >Skills Matrix</a
+          >
+          <a
+            class="mobile-nav-link px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface"
+            data-path="projects"
+            href="#projects"
+            >Projects</a
+          >
+          <a
+            class="mobile-nav-link px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface"
+            data-path="lab-telemetry"
+            href="#lab-telemetry"
+            >Lab Telemetry</a
+          >
+          <a
+            class="mobile-nav-link px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface"
+            data-path="experience"
+            href="#experience"
+            >Experience</a
+          >
+          <a
+            class="mobile-nav-link px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface"
+            data-path="contact"
+            href="#contact"
+            >Contact</a
+          >
+        </div>
+      </nav>
+    </header>
+
+    <main class="w-full pt-20 bg-surface">
+      <div class="flex flex-col w-full">
+        <!-- Top Ambient Glow Field -->
+        <div class="relative w-full overflow-hidden">
+          <div
+            class="absolute -top-40 left-1/2 -translate-x-1/2 w-[900px] h-[350px] bg-gradient-to-b from-primary/15 via-secondary/5 to-transparent blur-3xl pointer-events-none -z-10"
+          ></div>
+
+          <!-- 1. HERO SECTION (#overview) -->
+          <section
+            class="w-full max-w-[1440px] mx-auto px-margin-mobile md:px-margin pt-space-xl pb-space-2xl"
+            id="overview"
+          >
+            <!-- Status Meta Bar -->
+            <div
+              class="flex flex-wrap items-center justify-between gap-space-sm pb-space-md mb-space-lg"
+            >
+              <div class="flex flex-wrap items-center gap-space-sm">
+                <div
+                  class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container-high shadow-sm"
+                >
+                  <span
+                    class="w-2 h-2 rounded-full bg-primary animate-beacon"
+                  ></span>
+                  <span
+                    class="font-label-caps text-label-caps uppercase text-primary tracking-wider"
+                    >HIL Rig Online: Rigol DS1054Z + J-Link Ultra+</span
+                  >
+                </div>
+                <div
+                  class="hidden sm:inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-telemetry-data text-telemetry-data"
+                >
+                  <span
+                    class="material-symbols-outlined text-[14px] text-secondary"
+                    >memory</span
+                  >
+                  <span>Target: STM32H7 / ESP32-S3 / nRF5340</span>
+                </div>
+              </div>
+              <div
+                class="flex items-center gap-space-xs font-telemetry-data text-telemetry-data text-on-surface-variant"
+              >
+                <span class="text-tertiary"
+                  >Obour Institutes • Embedded &amp; Full-Stack</span
+                >
+                <span class="text-outline-variant">•</span>
+                <span class="text-primary font-bold"
+                  >99.98% Telemetry Uptime</span
+                >
+              </div>
+            </div>
+
+            <!-- Hero Main Content Grid -->
+            <div
+              class="grid grid-cols-1 xl:grid-cols-12 gap-gutter items-center"
+            >
+              <!-- Left: Copy & Callouts -->
+              <div class="xl:col-span-7 flex flex-col gap-space-md">
+                <div
+                  class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-surface-container-low w-fit font-label-caps text-label-caps uppercase text-secondary tracking-widest"
+                >
+                  <span class="material-symbols-outlined text-[15px]"
+                    >terminal</span
+                  >
+                  <span>Full-Stack &amp; Embedded Systems Architect</span>
+                </div>
+                <h1
+                  class="font-display-mobile sm:font-display text-display-mobile sm:text-display text-on-surface tracking-tight"
+                >
+                  From Silicon <span class="text-primary">to Cloud.</span>
+                </h1>
+                <p
+                  class="font-headline-sm text-headline-sm text-secondary font-medium tracking-tight -mt-2"
+                >
+                  Bridging bare-metal firmware, deterministic RTOS kernels, and
+                  high-scale distributed web systems.
+                </p>
+                <p
+                  class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl"
+                >
+                  I design end-to-end hardware-software loops: microsecond
+                  interrupt drivers, low-overhead protocols, and real-time
+                  browser visualizers built for deterministic telemetry without
+                  dropped packets.
+                </p>
+
+                <!-- Metrics Ticker Bar -->
+                <div
+                  class="grid grid-cols-2 sm:grid-cols-4 gap-space-sm p-space-sm rounded-xl bg-surface-container-lowest shadow-sm"
+                >
+                  <div class="flex flex-col p-space-xs">
+                    <span
+                      class="font-label-caps text-label-caps uppercase text-on-surface-variant"
+                      >Core Arch</span
+                    >
+                    <span
+                      class="font-telemetry-data text-headline-sm text-primary font-bold"
+                      >ARM / RISC-V</span
+                    >
+                    <span
+                      class="font-telemetry-data text-telemetry-data text-on-surface-variant"
+                      >Cortex-M4/M33</span
+                    >
+                  </div>
+                  <div class="flex flex-col p-space-xs">
+                    <span
+                      class="font-label-caps text-label-caps uppercase text-on-surface-variant"
+                      >Real-Time OS</span
+                    >
+                    <span
+                      class="font-telemetry-data text-headline-sm text-secondary font-bold"
+                      >FreeRTOS</span
+                    >
+                    <span
+                      class="font-telemetry-data text-telemetry-data text-on-surface-variant"
+                      >Zephyr • Bare Metal</span
+                    >
+                  </div>
+                  <div class="flex flex-col p-space-xs">
+                    <span
+                      class="font-label-caps text-label-caps uppercase text-on-surface-variant"
+                      >Cloud Stack</span
+                    >
+                    <span
+                      class="font-telemetry-data text-headline-sm text-tertiary font-bold"
+                      >Next.js 14</span
+                    >
+                    <span
+                      class="font-telemetry-data text-telemetry-data text-on-surface-variant"
+                      >AWS IoT Core • Go</span
+                    >
+                  </div>
+                  <div class="flex flex-col p-space-xs">
+                    <span
+                      class="font-label-caps text-label-caps uppercase text-on-surface-variant"
+                      >SRAM Footprint</span
+                    >
+                    <span
+                      class="font-telemetry-data text-headline-sm text-primary font-bold"
+                      >&lt;32 KB</span
+                    >
+                    <span
+                      class="font-telemetry-data text-telemetry-data text-on-surface-variant"
+                      >Zero Heap Alloc</span
+                    >
+                  </div>
+                </div>
+
+                <!-- CTAs -->
+                <div
+                  class="flex flex-wrap items-center gap-space-sm pt-space-xs"
+                >
+                  <a
+                    class="inline-flex items-center gap-2 px-space-lg py-3 rounded-lg bg-primary text-surface font-headline-sm text-headline-sm font-semibold shadow-[0_0_24px_rgba(78,222,163,0.35)] hover:bg-primary-fixed transition-all"
+                    href="#projects"
+                  >
+                    <span class="material-symbols-outlined text-[20px]"
+                      >precision_manufacturing</span
+                    >
+                    <span>Explore Case Studies</span>
+                  </a>
+                  <a
+                    class="inline-flex items-center gap-2 px-space-lg py-3 rounded-lg bg-surface-container-high text-secondary font-headline-sm text-headline-sm hover:bg-surface-bright hover:text-on-surface shadow-sm transition-all"
+                    href="#contact"
+                  >
+                    <span class="material-symbols-outlined text-[20px]"
+                      >terminal</span
+                    >
+                    <span>Launch Terminal REPL</span>
+                  </a>
+                  <a
+                    class="inline-flex items-center gap-2 px-4 py-3 rounded-lg bg-surface-container-low text-on-surface-variant hover:text-on-surface font-code-terminal text-code-terminal transition-all"
+                    href="#lab-telemetry"
+                  >
+                    <span class="material-symbols-outlined text-[18px]"
+                      >biotech</span
+                    >
+                    <span>Inspect HIL Workbench</span>
+                  </a>
+                </div>
+              </div>
+
+              <!-- Right: Interactive Live Telemetry Console & Serial Loop Card -->
+              <div class="xl:col-span-5 flex flex-col gap-space-sm">
+                <div
+                  class="rounded-xl bg-surface-container-lowest p-space-md shadow-xl relative overflow-hidden"
+                >
+                  <!-- Terminal Header -->
+                  <div
+                    class="flex items-center justify-between pb-space-sm mb-space-sm bg-surface-container-low/60 -mx-space-md -mt-space-md px-space-md py-space-xs"
+                  >
+                    <div class="flex items-center gap-1.5">
+                      <span
+                        class="w-3 h-3 rounded-full bg-error/80 inline-block"
+                      ></span>
+                      <span
+                        class="w-3 h-3 rounded-full bg-tertiary/80 inline-block"
+                      ></span>
+                      <span
+                        class="w-3 h-3 rounded-full bg-primary/80 inline-block"
+                      ></span>
+                      <span
+                        class="font-code-terminal text-telemetry-data text-on-surface-variant ml-2"
+                        >/dev/ttyACM0 • 115200 8N1</span
+                      >
+                    </div>
+                    <div
+                      class="flex items-center gap-2 font-telemetry-data text-telemetry-data"
+                    >
+                      <span
+                        class="inline-block w-2 h-2 rounded-full bg-primary animate-beacon"
+                      ></span>
+                      <span class="text-primary font-bold">STREAM ACTIVE</span>
+                    </div>
+                  </div>
+
+                  <!-- Firmware -> MQTT -> WebSocket Data Flow Preview -->
+                  <div
+                    class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low font-telemetry-data text-telemetry-data text-on-surface-variant mb-space-xs"
+                  >
+                    <span class="text-secondary font-bold">SPI ADC</span>
+                    <span class="text-outline">❯ DMA FIFO ❯</span>
+                    <span class="text-tertiary font-bold">FreeRTOS Queue</span>
+                    <span class="text-outline">❯ MQTT ❯</span>
+                    <span class="text-primary font-bold">WS Client</span>
+                  </div>
+
+                  <!-- Monospaced Code Stream Window -->
+                  <div
+                    class="h-64 overflow-y-auto font-code-terminal text-code-terminal bg-surface p-space-sm rounded-lg space-y-1.5 selection:bg-primary-container selection:text-on-primary-container"
+                    id="hero-stream-console"
+                  >
+                    <div class="text-on-surface-variant">
+                      <span class="text-primary font-bold">[00:00:00.012]</span>
+                      <span class="text-secondary">init_periph:</span>
+                      DMA2_Stream0 initialized for SPI1_RX
+                    </div>
+                    <div class="text-on-surface-variant">
+                      <span class="text-primary font-bold">[00:00:00.045]</span>
+                      <span class="text-secondary">freertos:</span> Task
+                      'telemetry_tx' pinned to Core 1 (prio: 4)
+                    </div>
+                    <div class="text-on-surface-variant">
+                      <span class="text-primary font-bold">[00:00:00.108]</span>
+                      <span class="text-tertiary">mqtt_tls:</span> Handshake
+                      negotiated cipher: TLS_AES_128_GCM_SHA256
+                    </div>
+                    <div class="text-on-surface-variant">
+                      <span class="text-primary font-bold">[00:00:00.220]</span>
+                      <span class="text-primary">sensor_dsp:</span>
+                      ADC[CH0]=1.842V, CH1=0.014uA, Jitter=±1.4us
+                    </div>
+                    <div class="text-on-surface-variant">
+                      <span class="text-primary font-bold">[00:00:00.340]</span>
+                      <span class="text-secondary">ws_gateway:</span> Pushed
+                      64-byte payload → Next.js 14 WebSocket endpoint
+                    </div>
+                    <div class="text-on-surface-variant">
+                      <span class="text-primary font-bold">[00:00:00.410]</span>
+                      <span class="text-primary">browser_ui:</span> WebGL canvas
+                      redraw executed: 250Hz frame sync
+                    </div>
+                    <div class="text-on-surface-variant animate-pulse">
+                      <span class="text-primary font-bold">[00:00:00.520]</span>
+                      <span class="text-secondary">&gt;&gt;</span> Awaiting
+                      external interrupt on GPIO PA0...
+                    </div>
+                  </div>
+
+                  <!-- Interactive Live Telemetry Gauge Ticker -->
+                  <div
+                    class="grid grid-cols-3 gap-space-xs mt-space-sm pt-space-xs"
+                  >
+                    <div
+                      class="p-2 rounded-lg bg-surface-container flex flex-col"
+                    >
+                      <span
+                        class="font-label-caps text-label-caps uppercase text-on-surface-variant"
+                        >Core Jitter</span
+                      >
+                      <span
+                        class="font-telemetry-data text-code-terminal text-primary font-bold"
+                        >1.2 µs</span
+                      >
+                    </div>
+                    <div
+                      class="p-2 rounded-lg bg-surface-container flex flex-col"
+                    >
+                      <span
+                        class="font-label-caps text-label-caps uppercase text-on-surface-variant"
+                        >WS Frame Latency</span
+                      >
+                      <span
+                        class="font-telemetry-data text-code-terminal text-secondary font-bold"
+                        >6.8 ms</span
+                      >
+                    </div>
+                    <div
+                      class="p-2 rounded-lg bg-surface-container flex flex-col"
+                    >
+                      <span
+                        class="font-label-caps text-label-caps uppercase text-on-surface-variant"
+                        >Heap Allocation</span
+                      >
+                      <span
+                        class="font-telemetry-data text-code-terminal text-tertiary font-bold"
+                        >0 Bytes</span
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- 2. CORE VALUE ARCHITECTURE / 'THE DUAL-DISCIPLINE ADVANTAGE' -->
+        <section
+          class="w-full bg-surface-container-low py-space-2xl"
+          id="disciplines"
+        >
+          <div
+            class="max-w-[1440px] mx-auto px-margin-mobile md:px-margin flex flex-col gap-space-xl"
+          >
+            <div
+              class="flex flex-col md:flex-row md:items-end justify-between gap-space-md"
+            >
+              <div class="flex flex-col gap-space-xs max-w-2xl">
+                <div
+                  class="inline-flex items-center gap-2 font-label-caps text-label-caps uppercase text-primary tracking-widest"
+                >
+                  <span class="material-symbols-outlined text-[16px]"
+                    >account_tree</span
+                  >
+                  <span>The Dual-Discipline Advantage</span>
+                </div>
+                <h2
+                  class="font-headline-lg-mobile sm:font-headline-lg text-headline-lg-mobile sm:text-headline-lg text-on-surface font-bold tracking-tight"
+                >
+                  Firmware Rigor Engineered for Cloud Agility.
+                </h2>
+                <p class="font-body-md text-body-md text-on-surface-variant">
+                  Most software teams hit an impedance mismatch at the hardware
+                  perimeter. I operate natively on both sides: micro-amps and
+                  ring buffers on silicon, multi-region WebSockets and React
+                  dashboards on the cloud.
+                </p>
+              </div>
+              <div
+                class="flex items-center gap-space-xs font-telemetry-data text-telemetry-data text-secondary"
+              >
+                <span class="material-symbols-outlined text-[16px]"
+                  >verified</span
+                >
+                <span>Zero-Drop Serial to Cloud Pipeline</span>
+              </div>
+            </div>
+
+            <!-- 3 Pillar Feature Cards (transition-shadow avoids fighting GSAP opacity/transform) -->
+            <div
+              class="grid grid-cols-1 md:grid-cols-3 gap-gutter"
+              id="discipline-cards"
+            >
+              <!-- Pillar 1: Bare-Metal & RTOS Firmware -->
+              <div
+                class="flex flex-col justify-between p-space-lg rounded-xl bg-surface-container shadow-md hover:shadow-xl transition-shadow duration-300 relative group overflow-hidden"
+              >
+                <div
+                  class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-primary to-transparent opacity-60"
+                ></div>
+                <div class="flex flex-col gap-space-md">
+                  <div
+                    class="w-12 h-12 rounded-lg bg-surface-container-highest flex items-center justify-center text-primary"
+                  >
+                    <span class="material-symbols-outlined text-[28px]"
+                      >memory</span
+                    >
+                  </div>
+                  <div>
+                    <span
+                      class="font-label-caps text-label-caps uppercase text-primary"
+                      >Discipline 01</span
+                    >
+                    <h3
+                      class="font-headline-sm text-headline-sm text-on-surface font-bold mt-1"
+                    >
+                      Bare-Metal &amp; RTOS Firmware
+                    </h3>
+                  </div>
+                  <p class="font-body-md text-body-md text-on-surface-variant">
+                    Deterministic, sub-millisecond real-time systems without
+                    garbage collection halts. Custom peripheral registers, ISR
+                    handlers, and DMA driver stacks.
+                  </p>
+                  <div class="flex flex-wrap gap-1.5 pt-space-xs">
+                    <span
+                      class="px-2.5 py-1 rounded bg-surface-container-highest text-on-surface-variant font-telemetry-data text-telemetry-data"
+                      >FreeRTOS</span
+                    >
+                    <span
+                      class="px-2.5 py-1 rounded bg-surface-container-highest text-on-surface-variant font-telemetry-data text-telemetry-data"
+                      >C99 / C11</span
+                    >
+                    <span
+                      class="px-2.5 py-1 rounded bg-surface-container-highest text-on-surface-variant font-telemetry-data text-telemetry-data"
+                      >Rust (no_std)</span
+                    >
+                    <span
+                      class="px-2.5 py-1 rounded bg-surface-container-highest text-on-surface-variant font-telemetry-data text-telemetry-data"
+                      >DMA / SPI / I2C</span
+                    >
+                    <span
+                      class="px-2.5 py-1 rounded bg-surface-container-highest text-on-surface-variant font-telemetry-data text-telemetry-data"
+                      >Deep Sleep µA</span
+                    >
+                  </div>
+                </div>
+                <div
+                  class="pt-space-md mt-space-md flex items-center justify-between text-on-surface-variant font-telemetry-data text-telemetry-data"
+                >
+                  <span>Latency Budget:</span>
+                  <span class="text-primary font-bold"
+                    >&lt; 2.5 µs ISR execution</span
+                  >
+                </div>
+              </div>
+
+              <!-- Pillar 2: Edge IoT & Field Protocols -->
+              <div
+                class="flex flex-col justify-between p-space-lg rounded-xl bg-surface-container shadow-md hover:shadow-xl transition-shadow duration-300 relative group overflow-hidden"
+              >
+                <div
+                  class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-secondary to-transparent opacity-60"
+                ></div>
+                <div class="flex flex-col gap-space-md">
+                  <div
+                    class="w-12 h-12 rounded-lg bg-surface-container-highest flex items-center justify-center text-secondary"
+                  >
+                    <span class="material-symbols-outlined text-[28px]"
+                      >hub</span
+                    >
+                  </div>
+                  <div>
+                    <span
+                      class="font-label-caps text-label-caps uppercase text-secondary"
+                      >Discipline 02</span
+                    >
+                    <h3
+                      class="font-headline-sm text-headline-sm text-on-surface font-bold mt-1"
+                    >
+                      Edge IoT &amp; Field Protocols
+                    </h3>
+                  </div>
+                  <p class="font-body-md text-body-md text-on-surface-variant">
+                    Long-range telemetry under harsh RF constraints. Resilient
+                    mesh networking, automotive bus ingestion, and lightweight
+                    edge machine learning inferences.
+                  </p>
+                  <div class="flex flex-wrap gap-1.5 pt-space-xs">
+                    <span
+                      class="px-2.5 py-1 rounded bg-surface-container-highest text-on-surface-variant font-telemetry-data text-telemetry-data"
+                      >BLE 5.2</span
+                    >
+                    <span
+                      class="px-2.5 py-1 rounded bg-surface-container-highest text-on-surface-variant font-telemetry-data text-telemetry-data"
+                      >LoRaWAN</span
+                    >
+                    <span
+                      class="px-2.5 py-1 rounded bg-surface-container-highest text-on-surface-variant font-telemetry-data text-telemetry-data"
+                      >CAN Bus / OBD-II</span
+                    >
+                    <span
+                      class="px-2.5 py-1 rounded bg-surface-container-highest text-on-surface-variant font-telemetry-data text-telemetry-data"
+                      >MQTT over TLS</span
+                    >
+                    <span
+                      class="px-2.5 py-1 rounded bg-surface-container-highest text-on-surface-variant font-telemetry-data text-telemetry-data"
+                      >TFLite Micro</span
+                    >
+                  </div>
+                </div>
+                <div
+                  class="pt-space-md mt-space-md flex items-center justify-between text-on-surface-variant font-telemetry-data text-telemetry-data"
+                >
+                  <span>Mesh Packet Loss:</span>
+                  <span class="text-secondary font-bold"
+                    >&lt; 0.01% with ACK-retries</span
+                  >
+                </div>
+              </div>
+
+              <!-- Pillar 3: High-Scale Cloud & Web Apps -->
+              <div
+                class="flex flex-col justify-between p-space-lg rounded-xl bg-surface-container shadow-md hover:shadow-xl transition-shadow duration-300 relative group overflow-hidden"
+              >
+                <div
+                  class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-tertiary to-transparent opacity-60"
+                ></div>
+                <div class="flex flex-col gap-space-md">
+                  <div
+                    class="w-12 h-12 rounded-lg bg-surface-container-highest flex items-center justify-center text-tertiary"
+                  >
+                    <span class="material-symbols-outlined text-[28px]"
+                      >dashboard</span
+                    >
+                  </div>
+                  <div>
+                    <span
+                      class="font-label-caps text-label-caps uppercase text-tertiary"
+                      >Discipline 03</span
+                    >
+                    <h3
+                      class="font-headline-sm text-headline-sm text-on-surface font-bold mt-1"
+                    >
+                      Full-Stack Cloud &amp; Web Apps
+                    </h3>
+                  </div>
+                  <p class="font-body-md text-body-md text-on-surface-variant">
+                    Responsive browser command surfaces that render 60 FPS
+                    sensor telemetry. Massively concurrent backend ingestion
+                    pipelines and zero-overhead WebAssembly.
+                  </p>
+                  <div class="flex flex-wrap gap-1.5 pt-space-xs">
+                    <span
+                      class="px-2.5 py-1 rounded bg-surface-container-highest text-on-surface-variant font-telemetry-data text-telemetry-data"
+                      >Next.js 14 / React</span
+                    >
+                    <span
+                      class="px-2.5 py-1 rounded bg-surface-container-highest text-on-surface-variant font-telemetry-data text-telemetry-data"
+                      >TypeScript</span
+                    >
+                    <span
+                      class="px-2.5 py-1 rounded bg-surface-container-highest text-on-surface-variant font-telemetry-data text-telemetry-data"
+                      >Go • Rust Web</span
+                    >
+                    <span
+                      class="px-2.5 py-1 rounded bg-surface-container-highest text-on-surface-variant font-telemetry-data text-telemetry-data"
+                      >TimescaleDB</span
+                    >
+                    <span
+                      class="px-2.5 py-1 rounded bg-surface-container-highest text-on-surface-variant font-telemetry-data text-telemetry-data"
+                      >WebSockets • Wasm</span
+                    >
+                  </div>
+                </div>
+                <div
+                  class="pt-space-md mt-space-md flex items-center justify-between text-on-surface-variant font-telemetry-data text-telemetry-data"
+                >
+                  <span>Throughput:</span>
+                  <span class="text-tertiary font-bold"
+                    >120k packets/sec broker</span
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. INTERACTIVE SKILLS MATRIX (#skills-matrix) -->
+        <section
+          class="w-full max-w-[1440px] mx-auto px-margin-mobile md:px-margin py-space-2xl"
+          id="skills-matrix"
+        >
+          <div class="flex flex-col gap-space-lg">
+            <div
+              class="flex flex-col md:flex-row md:items-end justify-between gap-space-md"
+            >
+              <div>
+                <div
+                  class="inline-flex items-center gap-2 font-label-caps text-label-caps uppercase text-secondary tracking-widest"
+                >
+                  <span class="material-symbols-outlined text-[16px]"
+                    >tune</span
+                  >
+                  <span>Comprehensive Stack Competencies</span>
+                </div>
+                <h2
+                  class="font-headline-lg-mobile sm:font-headline-lg text-headline-lg-mobile sm:text-headline-lg text-on-surface font-bold tracking-tight mt-1"
+                >
+                  Systems &amp; Software Matrix
+                </h2>
+              </div>
+
+              <!-- Filter Tabs (Interactive) -->
+              <div
+                class="inline-flex flex-wrap p-1 rounded-xl bg-surface-container-low font-code-terminal text-telemetry-data"
+                id="skills-tab-group"
+              >
+                <button
+                  class="matrix-tab-btn px-3 py-1.5 rounded-lg bg-primary-container text-on-primary-container font-semibold transition-colors"
+                  data-tab="all"
+                  type="button"
+                >
+                  All Stacks
+                </button>
+                <button
+                  class="matrix-tab-btn px-3 py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface transition-colors"
+                  data-tab="embedded"
+                  type="button"
+                >
+                  Silicon &amp; RTOS
+                </button>
+                <button
+                  class="matrix-tab-btn px-3 py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface transition-colors"
+                  data-tab="cloud"
+                  type="button"
+                >
+                  Cloud &amp; Web
+                </button>
+                <button
+                  class="matrix-tab-btn px-3 py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface transition-colors"
+                  data-tab="devops"
+                  type="button"
+                >
+                  HIL &amp; Tools
+                </button>
+              </div>
+            </div>
+
+            <!-- Skills Cards Grid -->
+            <div
+              class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter"
+              id="skills-cards-container"
+            >
+              <!-- Group 1: Silicon & Low-Level -->
+              <div
+                class="skill-card embedded p-space-md rounded-xl bg-surface-container flex flex-col gap-space-md shadow-sm"
+                data-category="embedded"
+              >
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-space-xs">
+                    <span
+                      class="material-symbols-outlined text-primary text-[20px]"
+                      >developer_board</span
+                    >
+                    <h3
+                      class="font-headline-sm text-headline-sm text-on-surface font-semibold"
+                    >
+                      Silicon &amp; Firmware
+                    </h3>
+                  </div>
+                  <span
+                    class="px-2 py-0.5 rounded bg-surface-container-highest text-primary font-telemetry-data text-telemetry-data"
+                    >Bare-Metal</span
+                  >
+                </div>
+                <div
+                  class="space-y-space-sm font-telemetry-data text-telemetry-data"
+                >
+                  <div>
+                    <div class="flex justify-between text-on-surface mb-1">
+                      <span>C99 / C11 • Embedded C++</span>
+                      <span class="text-primary">98%</span>
+                    </div>
+                    <div
+                      class="w-full h-1.5 bg-surface-container-highest rounded-full overflow-hidden"
+                    >
+                      <div
+                        class="h-full bg-primary rounded-full"
+                        style="width: 98%"
+                      ></div>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="flex justify-between text-on-surface mb-1">
+                      <span>Rust (no_std / embedded-hal)</span>
+                      <span class="text-primary">90%</span>
+                    </div>
+                    <div
+                      class="w-full h-1.5 bg-surface-container-highest rounded-full overflow-hidden"
+                    >
+                      <div
+                        class="h-full bg-primary rounded-full"
+                        style="width: 90%"
+                      ></div>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="flex justify-between text-on-surface mb-1">
+                      <span>ARM Cortex-M (M4/M7/M33) • RISC-V</span>
+                      <span class="text-primary">95%</span>
+                    </div>
+                    <div
+                      class="w-full h-1.5 bg-surface-container-highest rounded-full overflow-hidden"
+                    >
+                      <div
+                        class="h-full bg-primary rounded-full"
+                        style="width: 95%"
+                      ></div>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="flex justify-between text-on-surface mb-1">
+                      <span>FreeRTOS / Zephyr RTOS</span>
+                      <span class="text-primary">94%</span>
+                    </div>
+                    <div
+                      class="w-full h-1.5 bg-surface-container-highest rounded-full overflow-hidden"
+                    >
+                      <div
+                        class="h-full bg-primary rounded-full"
+                        style="width: 94%"
+                      ></div>
+                    </div>
+                  </div>
+                </div>
+                <div
+                  class="flex flex-wrap gap-1 pt-2 font-telemetry-data text-telemetry-data text-on-surface-variant"
+                >
+                  <span class="px-2 py-0.5 rounded bg-surface-container-high"
+                    >STM32H7</span
+                  >
+                  <span class="px-2 py-0.5 rounded bg-surface-container-high"
+                    >ESP32-S3</span
+                  >
+                  <span class="px-2 py-0.5 rounded bg-surface-container-high"
+                    >nRF52840</span
+                  >
+                  <span class="px-2 py-0.5 rounded bg-surface-container-high"
+                    >DMA FIFO</span
+                  >
+                  <span class="px-2 py-0.5 rounded bg-surface-container-high"
+                    >Custom Bootloaders</span
+                  >
+                </div>
+              </div>
+
+              <!-- Group 2: Protocols & Hardware Interfaces -->
+              <div
+                class="skill-card embedded p-space-md rounded-xl bg-surface-container flex flex-col gap-space-md shadow-sm"
+                data-category="embedded"
+              >
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-space-xs">
+                    <span
+                      class="material-symbols-outlined text-secondary text-[20px]"
+                      >cable</span
+                    >
+                    <h3
+                      class="font-headline-sm text-headline-sm text-on-surface font-semibold"
+                    >
+                      Bus &amp; RF Protocols
+                    </h3>
+                  </div>
+                  <span
+                    class="px-2 py-0.5 rounded bg-surface-container-highest text-secondary font-telemetry-data text-telemetry-data"
+                    >Hardware Interconnect</span
+                  >
+                </div>
+                <div
+                  class="space-y-space-sm font-telemetry-data text-telemetry-data"
+                >
+                  <div>
+                    <div class="flex justify-between text-on-surface mb-1">
+                      <span>SPI / I2C / UART / QSPI</span>
+                      <span class="text-secondary">99%</span>
+                    </div>
+                    <div
+                      class="w-full h-1.5 bg-surface-container-highest rounded-full overflow-hidden"
+                    >
+                      <div
+                        class="h-full bg-secondary rounded-full"
+                        style="width: 99%"
+                      ></div>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="flex justify-between text-on-surface mb-1">
+                      <span>CAN 2.0B / CAN-FD / Modbus RTU</span>
+                      <span class="text-secondary">92%</span>
+                    </div>
+                    <div
+                      class="w-full h-1.5 bg-surface-container-highest rounded-full overflow-hidden"
+                    >
+                      <div
+                        class="h-full bg-secondary rounded-full"
+                        style="width: 92%"
+                      ></div>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="flex justify-between text-on-surface mb-1">
+                      <span>BLE 5.2 / LoRa / LoRaWAN</span>
+                      <span class="text-secondary">90%</span>
+                    </div>
+                    <div
+                      class="w-full h-1.5 bg-surface-container-highest rounded-full overflow-hidden"
+                    >
+                      <div
+                        class="h-full bg-secondary rounded-full"
+                        style="width: 90%"
+                      ></div>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="flex justify-between text-on-surface mb-1">
+                      <span>MQTT over TLS / CoAP / WebSockets</span>
+                      <span class="text-secondary">96%</span>
+                    </div>
+                    <div
+                      class="w-full h-1.5 bg-surface-container-highest rounded-full overflow-hidden"
+                    >
+                      <div
+                        class="h-full bg-secondary rounded-full"
+                        style="width: 96%"
+                      ></div>
+                    </div>
+                  </div>
+                </div>
+                <div
+                  class="flex flex-wrap gap-1 pt-2 font-telemetry-data text-telemetry-data text-on-surface-variant"
+                >
+                  <span class="px-2 py-0.5 rounded bg-surface-container-high"
+                    >JTAG / SWD</span
+                  >
+                  <span class="px-2 py-0.5 rounded bg-surface-container-high"
+                    >Saleae Logic</span
+                  >
+                  <span class="px-2 py-0.5 rounded bg-surface-container-high"
+                    >Oscilloscopes</span
+                  >
+                  <span class="px-2 py-0.5 rounded bg-surface-container-high"
+                    >KiCad PCB</span
+                  >
+                  <span class="px-2 py-0.5 rounded bg-surface-container-high"
+                    >Impedance Matching</span
+                  >
+                </div>
+              </div>
+
+              <!-- Group 3: Full-Stack & Cloud Architecture -->
+              <div
+                class="skill-card cloud p-space-md rounded-xl bg-surface-container flex flex-col gap-space-md shadow-sm"
+                data-category="cloud"
+              >
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-space-xs">
+                    <span
+                      class="material-symbols-outlined text-tertiary text-[20px]"
+                      >cloud_sync</span
+                    >
+                    <h3
+                      class="font-headline-sm text-headline-sm text-on-surface font-semibold"
+                    >
+                      Web &amp; Distributed Cloud
+                    </h3>
+                  </div>
+                  <span
+                    class="px-2 py-0.5 rounded bg-surface-container-highest text-tertiary font-telemetry-data text-telemetry-data"
+                    >Full Stack</span
+                  >
+                </div>
+                <div
+                  class="space-y-space-sm font-telemetry-data text-telemetry-data"
+                >
+                  <div>
+                    <div class="flex justify-between text-on-surface mb-1">
+                      <span>TypeScript / React / Next.js 14</span>
+                      <span class="text-tertiary">96%</span>
+                    </div>
+                    <div
+                      class="w-full h-1.5 bg-surface-container-highest rounded-full overflow-hidden"
+                    >
+                      <div
+                        class="h-full bg-tertiary rounded-full"
+                        style="width: 96%"
+                      ></div>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="flex justify-between text-on-surface mb-1">
+                      <span>Go (Golang) / Rust Microservices</span>
+                      <span class="text-tertiary">91%</span>
+                    </div>
+                    <div
+                      class="w-full h-1.5 bg-surface-container-highest rounded-full overflow-hidden"
+                    >
+                      <div
+                        class="h-full bg-tertiary rounded-full"
+                        style="width: 91%"
+                      ></div>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="flex justify-between text-on-surface mb-1">
+                      <span>AWS IoT Core / Lambda / DynamoDB</span>
+                      <span class="text-tertiary">88%</span>
+                    </div>
+                    <div
+                      class="w-full h-1.5 bg-surface-container-highest rounded-full overflow-hidden"
+                    >
+                      <div
+                        class="h-full bg-tertiary rounded-full"
+                        style="width: 88%"
+                      ></div>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="flex justify-between text-on-surface mb-1">
+                      <span>TimescaleDB / PostgreSQL / Redis</span>
+                      <span class="text-tertiary">92%</span>
+                    </div>
+                    <div
+                      class="w-full h-1.5 bg-surface-container-highest rounded-full overflow-hidden"
+                    >
+                      <div
+                        class="h-full bg-tertiary rounded-full"
+                        style="width: 92%"
+                      ></div>
+                    </div>
+                  </div>
+                </div>
+                <div
+                  class="flex flex-wrap gap-1 pt-2 font-telemetry-data text-telemetry-data text-on-surface-variant"
+                >
+                  <span class="px-2 py-0.5 rounded bg-surface-container-high"
+                    >WebAssembly</span
+                  >
+                  <span class="px-2 py-0.5 rounded bg-surface-container-high"
+                    >Tailwind CSS</span
+                  >
+                  <span class="px-2 py-0.5 rounded bg-surface-container-high"
+                    >GraphQL</span
+                  >
+                  <span class="px-2 py-0.5 rounded bg-surface-container-high"
+                    >Canvas WebGL</span
+                  >
+                  <span class="px-2 py-0.5 rounded bg-surface-container-high"
+                    >Docker</span
+                  >
+                </div>
+              </div>
+
+              <!-- Group 4: Tooling & HIL Testing -->
+              <div
+                class="skill-card devops p-space-md rounded-xl bg-surface-container flex flex-col gap-space-md shadow-sm"
+                data-category="devops"
+              >
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-space-xs">
+                    <span
+                      class="material-symbols-outlined text-primary text-[20px]"
+                      >terminal</span
+                    >
+                    <h3
+                      class="font-headline-sm text-headline-sm text-on-surface font-semibold"
+                    >
+                      DevOps &amp; HIL Testing
+                    </h3>
+                  </div>
+                  <span
+                    class="px-2 py-0.5 rounded bg-surface-container-highest text-primary font-telemetry-data text-telemetry-data"
+                    >Hardware CI/CD</span
+                  >
+                </div>
+                <div
+                  class="space-y-space-sm font-telemetry-data text-telemetry-data"
+                >
+                  <div>
+                    <div class="flex justify-between text-on-surface mb-1">
+                      <span>CMake / Ninja / Make / GCC-ARM</span>
+                      <span class="text-primary">95%</span>
+                    </div>
+                    <div
+                      class="w-full h-1.5 bg-surface-container-highest rounded-full overflow-hidden"
+                    >
+                      <div
+                        class="h-full bg-primary rounded-full"
+                        style="width: 95%"
+                      ></div>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="flex justify-between text-on-surface mb-1">
+                      <span>GDB / OpenOCD / PyOCD Debugging</span>
+                      <span class="text-primary">94%</span>
+                    </div>
+                    <div
+                      class="w-full h-1.5 bg-surface-container-highest rounded-full overflow-hidden"
+                    >
+                      <div
+                        class="h-full bg-primary rounded-full"
+                        style="width: 94%"
+                      ></div>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="flex justify-between text-on-surface mb-1">
+                      <span>Hardware-in-the-Loop (HIL) Automation</span>
+                      <span class="text-primary">89%</span>
+                    </div>
+                    <div
+                      class="w-full h-1.5 bg-surface-container-highest rounded-full overflow-hidden"
+                    >
+                      <div
+                        class="h-full bg-primary rounded-full"
+                        style="width: 89%"
+                      ></div>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="flex justify-between text-on-surface mb-1">
+                      <span>GitHub Actions / Linux Runners</span>
+                      <span class="text-primary">93%</span>
+                    </div>
+                    <div
+                      class="w-full h-1.5 bg-surface-container-highest rounded-full overflow-hidden"
+                    >
+                      <div
+                        class="h-full bg-primary rounded-full"
+                        style="width: 93%"
+                      ></div>
+                    </div>
+                  </div>
+                </div>
+                <div
+                  class="flex flex-wrap gap-1 pt-2 font-telemetry-data text-telemetry-data text-on-surface-variant"
+                >
+                  <span class="px-2 py-0.5 rounded bg-surface-container-high"
+                    >Unity / CMock</span
+                  >
+                  <span class="px-2 py-0.5 rounded bg-surface-container-high"
+                    >Kubernetes</span
+                  >
+                  <span class="px-2 py-0.5 rounded bg-surface-container-high"
+                    >Python Test Harness</span
+                  >
+                  <span class="px-2 py-0.5 rounded bg-surface-container-high"
+                    >Firmware Signing</span
+                  >
+                </div>
+              </div>
+
+              <!-- Group 5: Edge ML & Signal Processing -->
+              <div
+                class="skill-card embedded p-space-md rounded-xl bg-surface-container flex flex-col gap-space-md shadow-sm"
+                data-category="embedded"
+              >
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-space-xs">
+                    <span
+                      class="material-symbols-outlined text-secondary text-[20px]"
+                      >psychology</span
+                    >
+                    <h3
+                      class="font-headline-sm text-headline-sm text-on-surface font-semibold"
+                    >
+                      DSP &amp; Edge Machine Learning
+                    </h3>
+                  </div>
+                  <span
+                    class="px-2 py-0.5 rounded bg-surface-container-highest text-secondary font-telemetry-data text-telemetry-data"
+                    >Intelligence</span
+                  >
+                </div>
+                <div
+                  class="space-y-space-sm font-telemetry-data text-telemetry-data"
+                >
+                  <div>
+                    <div class="flex justify-between text-on-surface mb-1">
+                      <span>FFT &amp; IIR/FIR Filter Design (CMSIS-DSP)</span>
+                      <span class="text-secondary">91%</span>
+                    </div>
+                    <div
+                      class="w-full h-1.5 bg-surface-container-highest rounded-full overflow-hidden"
+                    >
+                      <div
+                        class="h-full bg-secondary rounded-full"
+                        style="width: 91%"
+                      ></div>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="flex justify-between text-on-surface mb-1">
+                      <span>TensorFlow Lite for Microcontrollers</span>
+                      <span class="text-secondary">86%</span>
+                    </div>
+                    <div
+                      class="w-full h-1.5 bg-surface-container-highest rounded-full overflow-hidden"
+                    >
+                      <div
+                        class="h-full bg-secondary rounded-full"
+                        style="width: 86%"
+                      ></div>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="flex justify-between text-on-surface mb-1">
+                      <span>Kalman Filtering (IMU / Sensor Fusion)</span>
+                      <span class="text-secondary">88%</span>
+                    </div>
+                    <div
+                      class="w-full h-1.5 bg-surface-container-highest rounded-full overflow-hidden"
+                    >
+                      <div
+                        class="h-full bg-secondary rounded-full"
+                        style="width: 88%"
+                      ></div>
+                    </div>
+                  </div>
+                </div>
+                <div
+                  class="flex flex-wrap gap-1 pt-2 font-telemetry-data text-telemetry-data text-on-surface-variant"
+                >
+                  <span class="px-2 py-0.5 rounded bg-surface-container-high"
+                    >INT8 Quantization</span
+                  >
+                  <span class="px-2 py-0.5 rounded bg-surface-container-high"
+                    >Edge Impulse</span
+                  >
+                  <span class="px-2 py-0.5 rounded bg-surface-container-high"
+                    >Sensor Calibration</span
+                  >
+                  <span class="px-2 py-0.5 rounded bg-surface-container-high"
+                    >Bio-potential DSP</span
+                  >
+                </div>
+              </div>
+
+              <!-- Group 6: Security & Resilience -->
+              <div
+                class="skill-card devops p-space-md rounded-xl bg-surface-container flex flex-col gap-space-md shadow-sm"
+                data-category="devops"
+              >
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-space-xs">
+                    <span
+                      class="material-symbols-outlined text-tertiary text-[20px]"
+                      >security</span
+                    >
+                    <h3
+                      class="font-headline-sm text-headline-sm text-on-surface font-semibold"
+                    >
+                      Silicon Security &amp; Root of Trust
+                    </h3>
+                  </div>
+                  <span
+                    class="px-2 py-0.5 rounded bg-surface-container-highest text-tertiary font-telemetry-data text-telemetry-data"
+                    >Hardened</span
+                  >
+                </div>
+                <div
+                  class="space-y-space-sm font-telemetry-data text-telemetry-data"
+                >
+                  <div>
+                    <div class="flex justify-between text-on-surface mb-1">
+                      <span>Secure Boot &amp; Hardware Cryptography</span>
+                      <span class="text-tertiary">93%</span>
+                    </div>
+                    <div
+                      class="w-full h-1.5 bg-surface-container-highest rounded-full overflow-hidden"
+                    >
+                      <div
+                        class="h-full bg-tertiary rounded-full"
+                        style="width: 93%"
+                      ></div>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="flex justify-between text-on-surface mb-1">
+                      <span>ARM TrustZone &amp; Memory Protection (MPU)</span>
+                      <span class="text-tertiary">87%</span>
+                    </div>
+                    <div
+                      class="w-full h-1.5 bg-surface-container-highest rounded-full overflow-hidden"
+                    >
+                      <div
+                        class="h-full bg-tertiary rounded-full"
+                        style="width: 87%"
+                      ></div>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="flex justify-between text-on-surface mb-1">
+                      <span>Encrypted Over-The-Air (OTA) Updates</span>
+                      <span class="text-tertiary">95%</span>
+                    </div>
+                    <div
+                      class="w-full h-1.5 bg-surface-container-highest rounded-full overflow-hidden"
+                    >
+                      <div
+                        class="h-full bg-tertiary rounded-full"
+                        style="width: 95%"
+                      ></div>
+                    </div>
+                  </div>
+                </div>
+                <div
+                  class="flex flex-wrap gap-1 pt-2 font-telemetry-data text-telemetry-data text-on-surface-variant"
+                >
+                  <span class="px-2 py-0.5 rounded bg-surface-container-high"
+                    >mbedTLS</span
+                  >
+                  <span class="px-2 py-0.5 rounded bg-surface-container-high"
+                    >Dual-Bank Flash</span
+                  >
+                  <span class="px-2 py-0.5 rounded bg-surface-container-high"
+                    >AES-256 / ECC</span
+                  >
+                  <span class="px-2 py-0.5 rounded bg-surface-container-high"
+                    >Fault-Tolerant Rollback</span
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. FEATURED CASE STUDIES & PROJECTS (#projects) -->
+        <section
+          class="w-full bg-surface-container-low py-space-2xl"
+          id="projects"
+        >
+          <div
+            class="max-w-[1440px] mx-auto px-margin-mobile md:px-margin flex flex-col gap-space-2xl"
+          >
+            <!-- Section Header -->
+            <div
+              class="flex flex-col md:flex-row md:items-end justify-between gap-space-md"
+            >
+              <div class="flex flex-col gap-space-xs max-w-2xl">
+                <div
+                  class="inline-flex items-center gap-2 font-label-caps text-label-caps uppercase text-primary tracking-widest"
+                >
+                  <span class="material-symbols-outlined text-[16px]"
+                    >terminal</span
+                  >
+                  <span>Engineering Case Studies</span>
+                </div>
+                <h2
+                  class="font-headline-lg-mobile sm:font-headline-lg text-headline-lg-mobile sm:text-headline-lg text-on-surface font-bold tracking-tight"
+                >
+                  Featured Systems Case Studies
+                </h2>
+                <p class="font-body-md text-body-md text-on-surface-variant">
+                  Embedded systems, neurotechnology, smart hardware, and
+                  autonomous robotics architectures bridging sensing, real-time
+                  control, and physical actuation.
+                </p>
+              </div>
+              <div
+                class="flex items-center gap-space-sm font-telemetry-data text-telemetry-data text-on-surface-variant"
+              >
+                <span
+                  class="w-2 h-2 rounded-full bg-primary animate-beacon"
+                ></span>
+                <span>4 Systems Engineering Case Studies</span>
+              </div>
+            </div>
+
+            <!-- Project Cards Stack -->
+            <div class="space-y-space-xl">
+              <!-- PROJECT 01: BCI Wheelchair -->
+              <article
+                class="p-space-lg md:p-space-xl rounded-xl bg-surface-container shadow-xl relative overflow-hidden flex flex-col xl:flex-row gap-space-xl"
+              >
+                <div
+                  class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary via-secondary to-transparent opacity-80"
+                ></div>
+                <!-- Left: Narrative & Technical Spec -->
+                <div
+                  class="xl:w-7/12 flex flex-col justify-between gap-space-lg"
+                >
+                  <div class="flex flex-col gap-space-md">
+                    <div
+                      class="flex flex-wrap items-center gap-space-xs font-telemetry-data text-telemetry-data"
+                    >
+                      <span
+                        class="px-2.5 py-1 rounded bg-surface-container-highest text-primary font-bold"
+                        >01</span
+                      >
+                      <span
+                        class="px-2.5 py-1 rounded bg-surface-container-highest text-on-surface"
+                        >BRAIN-COMPUTER INTERFACE • ASSISTIVE ROBOTICS</span
+                      >
+                      <span class="text-on-surface-variant"
+                        >Concept &amp; Engineering Dev</span
+                      >
+                    </div>
+                    <div>
+                      <h3
+                        class="font-headline-lg-mobile sm:font-headline-lg text-headline-lg-mobile sm:text-headline-lg text-on-surface font-bold tracking-tight"
+                      >
+                        1. BCI Wheelchair
+                      </h3>
+                      <p
+                        class="font-headline-sm text-headline-sm text-secondary font-medium mt-1"
+                      >
+                        Exploring a hands-free mobility interface connecting
+                        neural activity with electric wheelchair control.
+                      </p>
+                    </div>
+                    <div
+                      class="space-y-space-sm font-body-md text-body-md text-on-surface-variant leading-relaxed"
+                    >
+                      <p>
+                        <strong class="text-on-surface"
+                          >Project Overview:</strong
+                        >
+                        A Brain-Computer Interface (BCI) based wheelchair
+                        designed to explore alternative mobility control for
+                        individuals with severe physical disabilities. The
+                        system uses an EEG headset to acquire brain activity
+                        signals and explores translating these signals into
+                        control commands for an electric wheelchair, reducing
+                        dependence on conventional physical input devices.
+                      </p>
+                      <p>
+                        <strong class="text-on-surface">The Challenge:</strong>
+                        Traditional electric wheelchairs typically rely on
+                        joysticks or physical controls, which may not be
+                        accessible to individuals with limited motor abilities.
+                        The challenge is to establish a reliable communication
+                        interface between human brain activity and a physical
+                        mobility system.
+                      </p>
+                    </div>
+
+                    <!-- Engineering Focus & Key Innovation -->
+                    <div
+                      class="grid grid-cols-1 sm:grid-cols-2 gap-space-sm pt-space-xs"
+                    >
+                      <div
+                        class="p-space-sm rounded-lg bg-surface-container-low flex flex-col gap-1.5"
+                      >
+                        <span
+                          class="font-label-caps text-label-caps uppercase text-primary font-bold"
+                          >Engineering Focus</span
+                        >
+                        <ul
+                          class="font-telemetry-data text-telemetry-data text-on-surface-variant space-y-1 list-disc list-inside"
+                        >
+                          <li>EEG signal acquisition and interpretation</li>
+                          <li>Brain-computer interface integration</li>
+                          <li>Embedded control architecture</li>
+                          <li>Motor control and movement coordination</li>
+                          <li>Safety mechanisms and emergency stopping</li>
+                        </ul>
+                      </div>
+                      <div
+                        class="p-space-sm rounded-lg bg-surface-container-low flex flex-col gap-1.5 justify-between"
+                      >
+                        <div>
+                          <span
+                            class="font-label-caps text-label-caps uppercase text-secondary font-bold block mb-1"
+                            >Key Innovation</span
+                          >
+                          <p
+                            class="font-telemetry-data text-telemetry-data text-on-surface leading-relaxed"
+                          >
+                            Exploring a hands-free mobility interface that
+                            connects neural activity with assistive robotic
+                            systems.
+                          </p>
+                        </div>
+                        <div
+                          class="pt-2 border-t border-surface-container-high font-telemetry-data text-telemetry-data"
+                        >
+                          <span class="text-on-surface-variant"
+                            >Project Status:</span
+                          >
+                          <span class="text-primary font-bold block"
+                            >BCI-based wheelchair system concept and engineering
+                            development.</span
+                          >
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Bottom Bar -->
+                  <div
+                    class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-md pt-space-md bg-surface-container-lowest/50 -mx-space-lg -mb-space-lg md:-mx-space-xl md:-mb-space-xl p-space-md"
+                  >
+                    <div class="flex items-center gap-space-lg">
+                      <div class="flex flex-col">
+                        <span
+                          class="font-label-caps text-label-caps uppercase text-on-surface-variant"
+                          >Input Modal</span
+                        >
+                        <span
+                          class="font-telemetry-data text-headline-sm text-primary font-bold"
+                          >EEG Headset</span
+                        >
+                        <span
+                          class="font-telemetry-data text-telemetry-data text-on-surface-variant"
+                          >Neural Signal Acquisition</span
+                        >
+                      </div>
+                      <div class="flex flex-col">
+                        <span
+                          class="font-label-caps text-label-caps uppercase text-on-surface-variant"
+                          >Safety Layer</span
+                        >
+                        <span
+                          class="font-telemetry-data text-headline-sm text-secondary font-bold"
+                          >E-Stop Ready</span
+                        >
+                        <span
+                          class="font-telemetry-data text-telemetry-data text-on-surface-variant"
+                          >Motor Coordination</span
+                        >
+                      </div>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-space-xs">
+                      <a
+                        class="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-secondary text-surface font-code-terminal text-telemetry-data font-bold hover:bg-secondary-fixed transition-colors"
+                        href="#contact"
+                      >
+                        <span class="material-symbols-outlined text-[16px]"
+                          >psychology</span
+                        >
+                        <span>Discuss Architecture</span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Right: System Architecture Pipeline & EEG Waveform -->
+                <div
+                  class="xl:w-5/12 flex flex-col gap-space-sm justify-between"
+                >
+                  <div
+                    class="p-space-md rounded-lg bg-surface-container-lowest flex flex-col gap-space-sm"
+                  >
+                    <div
+                      class="flex items-center justify-between pb-2 border-b border-surface-container-high font-telemetry-data text-telemetry-data"
+                    >
+                      <span class="text-primary font-bold"
+                        >SYSTEM ARCHITECTURE</span
+                      >
+                      <span class="text-on-surface-variant"
+                        >EEG → Wheelchair</span
+                      >
+                    </div>
+                    <div
+                      class="space-y-2 font-telemetry-data text-telemetry-data"
+                    >
+                      <div
+                        class="p-2 rounded bg-surface-container-low flex items-center justify-between gap-2"
+                      >
+                        <span class="text-primary font-bold"
+                          >01. EEG Headset</span
+                        >
+                        <span class="text-on-surface-variant text-right"
+                          >Acquiring brain activity signals</span
+                        >
+                      </div>
+                      <div
+                        class="p-2 rounded bg-surface-container-low flex items-center justify-between gap-2"
+                      >
+                        <span class="text-secondary font-bold"
+                          >02. Signal Processing</span
+                        >
+                        <span class="text-on-surface-variant text-right"
+                          >Filtering and preparing EEG data</span
+                        >
+                      </div>
+                      <div
+                        class="p-2 rounded bg-surface-container-low flex items-center justify-between gap-2"
+                      >
+                        <span class="text-tertiary font-bold"
+                          >03. Command Interpretation</span
+                        >
+                        <span class="text-on-surface-variant text-right"
+                          >Identifying intended control commands</span
+                        >
+                      </div>
+                      <div
+                        class="p-2 rounded bg-surface-container-low flex items-center justify-between gap-2"
+                      >
+                        <span class="text-secondary font-bold"
+                          >04. Embedded Controller</span
+                        >
+                        <span class="text-on-surface-variant text-right"
+                          >Translating commands into motor instructions</span
+                        >
+                      </div>
+                      <div
+                        class="p-2 rounded bg-surface-container-low flex items-center justify-between gap-2"
+                      >
+                        <span class="text-primary font-bold"
+                          >05. Electric Wheelchair</span
+                        >
+                        <span class="text-on-surface-variant text-right"
+                          >Executing movement commands</span
+                        >
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Waveform Canvas Graphic -->
+                  <div
+                    class="p-space-sm rounded-lg bg-surface-container-lowest flex flex-col gap-2"
+                  >
+                    <div
+                      class="flex items-center justify-between font-telemetry-data text-telemetry-data"
+                    >
+                      <span class="text-on-surface-variant"
+                        >EEG_SIGNAL_ACQUISITION_FLOW</span
+                      >
+                      <span class="text-primary font-bold">BCI_LOOP</span>
+                    </div>
+                    <div
+                      class="w-full h-20 bg-surface rounded flex items-center justify-center p-1 relative overflow-hidden"
+                    >
+                      <svg
+                        class="w-full h-full text-primary"
+                        preserveAspectRatio="none"
+                        viewBox="0 0 500 80"
+                      >
+                        <path
+                          class="opacity-20"
+                          d="M0,40 Q25,10 50,40 T100,40 T150,40 T200,40 T250,40 T300,40 T350,40 T400,40 T450,40 T500,40"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-dasharray="2 2"
+                          stroke-width="1.5"
+                        ></path>
+                        <path
+                          d="M0,42 Q30,12 60,40 T120,44 T180,18 T240,65 T300,38 T360,20 T420,55 T480,38 L500,40"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                        ></path>
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- PROJECT 02: Smart Garden Tower -->
+              <article
+                class="p-space-lg md:p-space-xl rounded-xl bg-surface-container shadow-xl relative overflow-hidden flex flex-col xl:flex-row gap-space-xl"
+              >
+                <div
+                  class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-tertiary via-primary to-transparent opacity-80"
+                ></div>
+                <!-- Left: Narrative & Technical Spec -->
+                <div
+                  class="xl:w-7/12 flex flex-col justify-between gap-space-lg"
+                >
+                  <div class="flex flex-col gap-space-md">
+                    <div
+                      class="flex flex-wrap items-center gap-space-xs font-telemetry-data text-telemetry-data"
+                    >
+                      <span
+                        class="px-2.5 py-1 rounded bg-surface-container-highest text-tertiary font-bold"
+                        >02</span
+                      >
+                      <span
+                        class="px-2.5 py-1 rounded bg-surface-container-highest text-on-surface"
+                        >VERTICAL FARMING • HYDROPONIC HARDWARE</span
+                      >
+                      <span class="text-on-surface-variant"
+                        >Mechanical &amp; Electronic Design</span
+                      >
+                    </div>
+                    <div>
+                      <h3
+                        class="font-headline-lg-mobile sm:font-headline-lg text-headline-lg-mobile sm:text-headline-lg text-on-surface font-bold tracking-tight"
+                      >
+                        02. Smart Garden Tower
+                      </h3>
+                      <p
+                        class="font-headline-sm text-headline-sm text-tertiary font-medium mt-1"
+                      >
+                        Compact vertical smart farming platform combining
+                        mechanical structure with integrated electronics.
+                      </p>
+                    </div>
+                    <div
+                      class="space-y-space-sm font-body-md text-body-md text-on-surface-variant leading-relaxed"
+                    >
+                      <p>
+                        <strong class="text-on-surface"
+                          >Project Overview:</strong
+                        >
+                        A vertical smart farming system designed to optimize
+                        agricultural space through a compact tower-based growing
+                        structure. The project focuses on the mechanical and
+                        electronic design of an integrated hydroponic system,
+                        combining structural engineering with electronic control
+                        concepts to support efficient plant cultivation.
+                      </p>
+                      <p>
+                        <strong class="text-on-surface">The Challenge:</strong>
+                        Traditional farming requires considerable space and
+                        resources. Urban environments introduce additional
+                        limitations, making efficient agricultural solutions
+                        increasingly important. The project explores how
+                        mechanical design and electronics can work together to
+                        create a compact and scalable vertical farming solution.
+                      </p>
+                    </div>
+
+                    <!-- Engineering Focus & Key Innovation -->
+                    <div
+                      class="grid grid-cols-1 sm:grid-cols-2 gap-space-sm pt-space-xs"
+                    >
+                      <div
+                        class="p-space-sm rounded-lg bg-surface-container-low flex flex-col gap-1.5"
+                      >
+                        <span
+                          class="font-label-caps text-label-caps uppercase text-tertiary font-bold"
+                          >Engineering Focus</span
+                        >
+                        <ul
+                          class="font-telemetry-data text-telemetry-data text-on-surface-variant space-y-1 list-disc list-inside"
+                        >
+                          <li>
+                            Mechanical structure and component arrangement
+                          </li>
+                          <li>Vertical farming system design</li>
+                          <li>Electronic circuit planning</li>
+                          <li>Water circulation system integration</li>
+                          <li>Hardware architecture and system integration</li>
+                        </ul>
+                      </div>
+                      <div
+                        class="p-space-sm rounded-lg bg-surface-container-low flex flex-col gap-1.5 justify-between"
+                      >
+                        <div>
+                          <span
+                            class="font-label-caps text-label-caps uppercase text-primary font-bold block mb-1"
+                            >Key Innovation</span
+                          >
+                          <p
+                            class="font-telemetry-data text-telemetry-data text-on-surface leading-relaxed"
+                          >
+                            Combining mechanical engineering and electronic
+                            system design to develop a compact vertical farming
+                            platform that can support future automation and
+                            intelligent monitoring.
+                          </p>
+                        </div>
+                        <div
+                          class="pt-2 border-t border-surface-container-high font-telemetry-data text-telemetry-data"
+                        >
+                          <span class="text-on-surface-variant"
+                            >Project Status:</span
+                          >
+                          <span class="text-tertiary font-bold block"
+                            >Mechanical and electronic design phase</span
+                          >
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Bottom Bar -->
+                  <div
+                    class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-md pt-space-md bg-surface-container-lowest/50 -mx-space-lg -mb-space-lg md:-mx-space-xl md:-mb-space-xl p-space-md"
+                  >
+                    <div class="flex items-center gap-space-lg">
+                      <div class="flex flex-col">
+                        <span
+                          class="font-label-caps text-label-caps uppercase text-on-surface-variant"
+                          >Structure</span
+                        >
+                        <span
+                          class="font-telemetry-data text-headline-sm text-tertiary font-bold"
+                          >Vertical Tower</span
+                        >
+                        <span
+                          class="font-telemetry-data text-telemetry-data text-on-surface-variant"
+                          >Compact Footprint</span
+                        >
+                      </div>
+                      <div class="flex flex-col">
+                        <span
+                          class="font-label-caps text-label-caps uppercase text-on-surface-variant"
+                          >Cultivation</span
+                        >
+                        <span
+                          class="font-telemetry-data text-headline-sm text-primary font-bold"
+                          >Hydroponic</span
+                        >
+                        <span
+                          class="font-telemetry-data text-telemetry-data text-on-surface-variant"
+                          >Water &amp; Nutrient Loop</span
+                        >
+                      </div>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-space-xs">
+                      <a
+                        class="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-tertiary text-on-tertiary font-code-terminal text-telemetry-data font-bold hover:bg-tertiary-fixed transition-colors"
+                        href="#contact"
+                      >
+                        <span class="material-symbols-outlined text-[16px]"
+                          >eco</span
+                        >
+                        <span>Request Hardware Spec</span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Right: System Architecture Pipeline -->
+                <div
+                  class="xl:w-5/12 flex flex-col gap-space-sm justify-between"
+                >
+                  <div
+                    class="p-space-md rounded-lg bg-surface-container-lowest flex flex-col gap-space-sm"
+                  >
+                    <div
+                      class="flex items-center justify-between pb-2 border-b border-surface-container-high font-telemetry-data text-telemetry-data"
+                    >
+                      <span class="text-tertiary font-bold"
+                        >SYSTEM ARCHITECTURE</span
+                      >
+                      <span class="text-on-surface-variant"
+                        >Mechanics + Electronics</span
+                      >
+                    </div>
+                    <div
+                      class="space-y-2 font-telemetry-data text-telemetry-data"
+                    >
+                      <div
+                        class="p-2.5 rounded bg-surface-container-low flex flex-col gap-0.5"
+                      >
+                        <span class="text-tertiary font-bold"
+                          >01. Mechanical Structure</span
+                        >
+                        <span class="text-on-surface-variant"
+                          >Vertical tower, growing modules and structural
+                          design</span
+                        >
+                      </div>
+                      <div
+                        class="p-2.5 rounded bg-surface-container-low flex flex-col gap-0.5"
+                      >
+                        <span class="text-secondary font-bold"
+                          >02. Hydroponic System</span
+                        >
+                        <span class="text-on-surface-variant"
+                          >Water distribution and nutrient delivery
+                          concept</span
+                        >
+                      </div>
+                      <div
+                        class="p-2.5 rounded bg-surface-container-low flex flex-col gap-0.5"
+                      >
+                        <span class="text-primary font-bold"
+                          >03. Electronic Design</span
+                        >
+                        <span class="text-on-surface-variant"
+                          >Control circuits, sensors and electrical
+                          integration</span
+                        >
+                      </div>
+                      <div
+                        class="p-2.5 rounded bg-surface-container-low flex flex-col gap-0.5"
+                      >
+                        <span class="text-on-surface font-bold"
+                          >04. Smart Farming Platform</span
+                        >
+                        <span class="text-on-surface-variant"
+                          >Integrated vertical agriculture solution</span
+                        >
+                      </div>
+                    </div>
+                  </div>
+                  <div
+                    class="p-space-sm rounded-lg bg-surface-container-lowest flex items-center justify-between font-telemetry-data text-telemetry-data"
+                  >
+                    <span class="text-on-surface-variant"
+                      >FUTURE_READINESS:</span
+                    >
+                    <span class="text-tertiary font-bold"
+                      >Automation &amp; Intelligent Monitoring</span
+                    >
+                  </div>
+                </div>
+              </article>
+
+              <!-- PROJECT 03: NeuroSync -->
+              <article
+                class="p-space-lg md:p-space-xl rounded-xl bg-surface-container shadow-xl relative overflow-hidden flex flex-col xl:flex-row gap-space-xl"
+              >
+                <div
+                  class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-secondary via-primary to-transparent opacity-80"
+                ></div>
+                <!-- Left: Narrative & Technical Spec -->
+                <div
+                  class="xl:w-7/12 flex flex-col justify-between gap-space-lg"
+                >
+                  <div class="flex flex-col gap-space-md">
+                    <div
+                      class="flex flex-wrap items-center gap-space-xs font-telemetry-data text-telemetry-data"
+                    >
+                      <span
+                        class="px-2.5 py-1 rounded bg-surface-container-highest text-secondary font-bold"
+                        >03</span
+                      >
+                      <span
+                        class="px-2.5 py-1 rounded bg-surface-container-highest text-on-surface"
+                        >NEUROTECHNOLOGY • RTOS EMBEDDED CONTROL</span
+                      >
+                      <span class="text-on-surface-variant"
+                        >System Development</span
+                      >
+                    </div>
+                    <div>
+                      <h3
+                        class="font-headline-lg-mobile sm:font-headline-lg text-headline-lg-mobile sm:text-headline-lg text-on-surface font-bold tracking-tight"
+                      >
+                        03. NeuroSync
+                      </h3>
+                      <p
+                        class="font-headline-sm text-headline-sm text-secondary font-medium mt-1"
+                      >
+                        Bridging human neural activity and physical hardware via
+                        BCI and real-time embedded control.
+                      </p>
+                    </div>
+                    <div
+                      class="space-y-space-sm font-body-md text-body-md text-on-surface-variant leading-relaxed"
+                    >
+                      <p>
+                        <strong class="text-on-surface"
+                          >Project Overview:</strong
+                        >
+                        NeuroSync is a neurotechnology project exploring the
+                        integration of Brain-Computer Interface technology with
+                        real-time embedded control systems. The system uses EEG
+                        signals to establish a communication pathway between
+                        brain activity and motor-driven hardware, translating
+                        interpreted neural commands into physical movement.
+                        Unlike conventional input systems, NeuroSync explores
+                        direct neural interaction with embedded hardware.
+                      </p>
+                      <p>
+                        <strong class="text-on-surface">The Challenge:</strong>
+                        One of the main challenges in BCI applications is
+                        converting noisy and complex brain signals into
+                        meaningful control commands while maintaining responsive
+                        and reliable system behavior. NeuroSync addresses this
+                        challenge through the integration of EEG acquisition,
+                        embedded processing, real-time execution, and motor
+                        control.
+                      </p>
+                    </div>
+
+                    <!-- Engineering Focus & Key Innovation -->
+                    <div
+                      class="grid grid-cols-1 sm:grid-cols-2 gap-space-sm pt-space-xs"
+                    >
+                      <div
+                        class="p-space-sm rounded-lg bg-surface-container-low flex flex-col gap-1.5"
+                      >
+                        <span
+                          class="font-label-caps text-label-caps uppercase text-secondary font-bold"
+                          >Engineering Focus</span
+                        >
+                        <ul
+                          class="font-telemetry-data text-telemetry-data text-on-surface-variant space-y-1 list-disc list-inside"
+                        >
+                          <li>
+                            EEG signal acquisition &amp; neural signal
+                            interpretation
+                          </li>
+                          <li>Embedded firmware development</li>
+                          <li>Real-Time Operating System (RTOS) integration</li>
+                          <li>Motor control and hardware interfacing</li>
+                          <li>Real-time task management</li>
+                        </ul>
+                      </div>
+                      <div
+                        class="p-space-sm rounded-lg bg-surface-container-low flex flex-col gap-1.5 justify-between"
+                      >
+                        <div>
+                          <span
+                            class="font-label-caps text-label-caps uppercase text-primary font-bold block mb-1"
+                            >Key Innovation</span
+                          >
+                          <p
+                            class="font-telemetry-data text-telemetry-data text-on-surface leading-relaxed"
+                          >
+                            Bridging the gap between human neural activity and
+                            physical hardware through an integrated BCI and
+                            real-time embedded architecture.
+                          </p>
+                        </div>
+                        <div
+                          class="pt-2 border-t border-surface-container-high font-telemetry-data text-telemetry-data"
+                        >
+                          <span class="text-on-surface-variant"
+                            >Project Status:</span
+                          >
+                          <span class="text-secondary font-bold block"
+                            >BCI and motor-control system development</span
+                          >
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Bottom Bar -->
+                  <div
+                    class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-md pt-space-md bg-surface-container-lowest/50 -mx-space-lg -mb-space-lg md:-mx-space-xl md:-mb-space-xl p-space-md"
+                  >
+                    <div class="flex items-center gap-space-lg">
+                      <div class="flex flex-col">
+                        <span
+                          class="font-label-caps text-label-caps uppercase text-on-surface-variant"
+                          >Control Kernel</span
+                        >
+                        <span
+                          class="font-telemetry-data text-headline-sm text-secondary font-bold"
+                          >RTOS Tasks</span
+                        >
+                        <span
+                          class="font-telemetry-data text-telemetry-data text-on-surface-variant"
+                          >Real-Time Execution</span
+                        >
+                      </div>
+                      <div class="flex flex-col">
+                        <span
+                          class="font-label-caps text-label-caps uppercase text-on-surface-variant"
+                          >Actuation</span
+                        >
+                        <span
+                          class="font-telemetry-data text-headline-sm text-primary font-bold"
+                          >Motor Interface</span
+                        >
+                        <span
+                          class="font-telemetry-data text-telemetry-data text-on-surface-variant"
+                          >Direct Neural Pathway</span
+                        >
+                      </div>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-space-xs">
+                      <a
+                        class="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-secondary text-surface font-code-terminal text-telemetry-data font-bold hover:bg-secondary-fixed transition-colors"
+                        href="#contact"
+                      >
+                        <span class="material-symbols-outlined text-[16px]"
+                          >memory</span
+                        >
+                        <span>Explore Embedded Design</span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Right: System Architecture Pipeline -->
+                <div
+                  class="xl:w-5/12 flex flex-col gap-space-sm justify-between"
+                >
+                  <div
+                    class="p-space-md rounded-lg bg-surface-container-lowest flex flex-col gap-space-sm font-telemetry-data text-telemetry-data"
+                  >
+                    <div
+                      class="flex items-center justify-between pb-2 border-b border-surface-container-high"
+                    >
+                      <span class="text-secondary font-bold"
+                        >SYSTEM ARCHITECTURE</span
+                      >
+                      <span class="text-on-surface-variant"
+                        >EEG → RTOS → Motor</span
+                      >
+                    </div>
+                    <div class="space-y-2">
+                      <div
+                        class="p-2 rounded bg-surface-container-low flex flex-col gap-0.5"
+                      >
+                        <span class="text-primary font-bold"
+                          >01. EEG Acquisition</span
+                        >
+                        <span class="text-on-surface-variant"
+                          >Capturing neural activity through an EEG
+                          headset</span
+                        >
+                      </div>
+                      <div
+                        class="p-2 rounded bg-surface-container-low flex flex-col gap-0.5"
+                      >
+                        <span class="text-secondary font-bold"
+                          >02. Signal Processing</span
+                        >
+                        <span class="text-on-surface-variant"
+                          >Preparing and extracting relevant signal
+                          features</span
+                        >
+                      </div>
+                      <div
+                        class="p-2 rounded bg-surface-container-low flex flex-col gap-0.5"
+                      >
+                        <span class="text-tertiary font-bold"
+                          >03. Command Interpretation</span
+                        >
+                        <span class="text-on-surface-variant"
+                          >Mapping recognized signals to control commands</span
+                        >
+                      </div>
+                      <div
+                        class="p-2 rounded bg-surface-container-low flex flex-col gap-0.5"
+                      >
+                        <span class="text-secondary font-bold"
+                          >04. RTOS-Based Control</span
+                        >
+                        <span class="text-on-surface-variant"
+                          >Managing real-time embedded tasks</span
+                        >
+                      </div>
+                      <div
+                        class="p-2 rounded bg-surface-container-low flex flex-col gap-0.5"
+                      >
+                        <span class="text-primary font-bold"
+                          >05. Motor Interface</span
+                        >
+                        <span class="text-on-surface-variant"
+                          >Executing physical movement through a motor
+                          system</span
+                        >
+                      </div>
+                    </div>
+                  </div>
+                  <div
+                    class="p-space-sm rounded-lg bg-surface-container-low flex items-center justify-between text-on-surface-variant font-telemetry-data text-telemetry-data"
+                  >
+                    <span class="flex items-center gap-1.5">
+                      <span class="w-2 h-2 rounded-full bg-secondary"></span>
+                      <span>Integrated BCI &amp; Real-Time Embedded Loop</span>
+                    </span>
+                    <span class="text-secondary font-bold">RTOS Control</span>
+                  </div>
+                </div>
+              </article>
+
+              <!-- PROJECT 04: LiDAR Surveying Robot -->
+              <article
+                class="p-space-lg md:p-space-xl rounded-xl bg-surface-container shadow-xl relative overflow-hidden flex flex-col xl:flex-row gap-space-xl"
+              >
+                <div
+                  class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary via-tertiary to-transparent opacity-80"
+                ></div>
+                <!-- Left: Narrative & Technical Spec -->
+                <div
+                  class="xl:w-7/12 flex flex-col justify-between gap-space-lg"
+                >
+                  <div class="flex flex-col gap-space-md">
+                    <div
+                      class="flex flex-wrap items-center gap-space-xs font-telemetry-data text-telemetry-data"
+                    >
+                      <span
+                        class="px-2.5 py-1 rounded bg-surface-container-highest text-primary font-bold"
+                        >04</span
+                      >
+                      <span
+                        class="px-2.5 py-1 rounded bg-surface-container-highest text-on-surface"
+                        >AUTONOMOUS ROBOTICS • LIDAR &amp; SLAM</span
+                      >
+                      <span class="text-on-surface-variant"
+                        >Mapping &amp; SLAM Dev</span
+                      >
+                    </div>
+                    <div>
+                      <h3
+                        class="font-headline-lg-mobile sm:font-headline-lg text-headline-lg-mobile sm:text-headline-lg text-on-surface font-bold tracking-tight"
+                      >
+                        04. LiDAR Surveying Robot
+                      </h3>
+                      <p
+                        class="font-headline-sm text-headline-sm text-primary font-medium mt-1"
+                      >
+                        Mobile robotic surveying platform combining LiDAR
+                        sensing and SLAM spatial mapping.
+                      </p>
+                    </div>
+                    <div
+                      class="space-y-space-sm font-body-md text-body-md text-on-surface-variant leading-relaxed"
+                    >
+                      <p>
+                        <strong class="text-on-surface"
+                          >Project Overview:</strong
+                        >
+                        A robotic surveying platform designed to explore and map
+                        surrounding environments using LiDAR technology and
+                        Simultaneous Localization and Mapping (SLAM). The robot
+                        focuses on collecting spatial information, detecting
+                        surrounding obstacles, and building environmental maps
+                        while estimating its own position within the
+                        environment.
+                      </p>
+                      <p>
+                        <strong class="text-on-surface">The Challenge:</strong>
+                        Traditional surveying methods can require significant
+                        manual effort, especially when collecting spatial
+                        information across complex or difficult-to-access
+                        environments. The challenge is to develop a mobile
+                        robotic platform capable of gathering environmental data
+                        and building maps through integrated sensing and
+                        localization technologies.
+                      </p>
+                    </div>
+
+                    <!-- Engineering Focus & Key Innovation -->
+                    <div
+                      class="grid grid-cols-1 sm:grid-cols-2 gap-space-sm pt-space-xs"
+                    >
+                      <div
+                        class="p-space-sm rounded-lg bg-surface-container-low flex flex-col gap-1.5"
+                      >
+                        <span
+                          class="font-label-caps text-label-caps uppercase text-primary font-bold"
+                          >Engineering Focus</span
+                        >
+                        <ul
+                          class="font-telemetry-data text-telemetry-data text-on-surface-variant space-y-1 list-disc list-inside"
+                        >
+                          <li>
+                            LiDAR sensor integration &amp; spatial data
+                            acquisition
+                          </li>
+                          <li>SLAM implementation &amp; robot localization</li>
+                          <li>Environmental mapping</li>
+                          <li>Sensor data processing and integration</li>
+                        </ul>
+                      </div>
+                      <div
+                        class="p-space-sm rounded-lg bg-surface-container-low flex flex-col gap-1.5 justify-between"
+                      >
+                        <div>
+                          <span
+                            class="font-label-caps text-label-caps uppercase text-tertiary font-bold block mb-1"
+                            >Key Innovation</span
+                          >
+                          <p
+                            class="font-telemetry-data text-telemetry-data text-on-surface leading-relaxed"
+                          >
+                            Combining mobile robotics and SLAM technology to
+                            enable robotic environmental surveying and spatial
+                            awareness without requiring continuous manual
+                            mapping.
+                          </p>
+                        </div>
+                        <div
+                          class="pt-2 border-t border-surface-container-high font-telemetry-data text-telemetry-data"
+                        >
+                          <span class="text-on-surface-variant"
+                            >Project Status:</span
+                          >
+                          <span class="text-primary font-bold block"
+                            >Mapping and SLAM development.</span
+                          >
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Bottom Bar -->
+                  <div
+                    class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-md pt-space-md bg-surface-container-lowest/50 -mx-space-lg -mb-space-lg md:-mx-space-xl md:-mb-space-xl p-space-md"
+                  >
+                    <div class="flex items-center gap-space-lg">
+                      <div class="flex flex-col">
+                        <span
+                          class="font-label-caps text-label-caps uppercase text-on-surface-variant"
+                          >Sensing</span
+                        >
+                        <span
+                          class="font-telemetry-data text-headline-sm text-primary font-bold"
+                          >LiDAR Scan</span
+                        >
+                        <span
+                          class="font-telemetry-data text-telemetry-data text-on-surface-variant"
+                          >Obstacle &amp; Distance Data</span
+                        >
+                      </div>
+                      <div class="flex flex-col">
+                        <span
+                          class="font-label-caps text-label-caps uppercase text-on-surface-variant"
+                          >Navigation</span
+                        >
+                        <span
+                          class="font-telemetry-data text-headline-sm text-secondary font-bold"
+                          >SLAM Map</span
+                        >
+                        <span
+                          class="font-telemetry-data text-telemetry-data text-on-surface-variant"
+                          >Localization + Mapping</span
+                        >
+                      </div>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-space-xs">
+                      <a
+                        class="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-primary text-surface font-code-terminal text-telemetry-data font-bold hover:bg-primary-fixed transition-colors"
+                        href="#contact"
+                      >
+                        <span class="material-symbols-outlined text-[16px]"
+                          >radar</span
+                        >
+                        <span>Discuss SLAM Pipeline</span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Right: SLAM & System Architecture Panel -->
+                <div
+                  class="xl:w-5/12 flex flex-col gap-space-sm justify-between"
+                >
+                  <div
+                    class="p-space-md rounded-lg bg-surface-container-lowest font-code-terminal text-telemetry-data flex flex-col gap-space-xs"
+                  >
+                    <div
+                      class="flex items-center justify-between pb-2 border-b border-surface-container-high"
+                    >
+                      <span class="text-primary font-bold"
+                        >SYSTEM ARCHITECTURE</span
+                      >
+                      <span class="text-on-surface-variant"
+                        >LiDAR → SLAM → Map</span
+                      >
+                    </div>
+                    <div class="space-y-2 mt-1">
+                      <div
+                        class="p-2 rounded bg-surface-container-low flex flex-col gap-0.5"
+                      >
+                        <span class="text-primary font-bold"
+                          >01. LiDAR Sensor</span
+                        >
+                        <span class="text-on-surface-variant"
+                          >Measuring distances and detecting surrounding
+                          objects</span
+                        >
+                      </div>
+                      <div
+                        class="p-2 rounded bg-surface-container-low flex flex-col gap-0.5"
+                      >
+                        <span class="text-secondary font-bold"
+                          >02. Sensor Data Processing</span
+                        >
+                        <span class="text-on-surface-variant"
+                          >Converting raw measurements into spatial data</span
+                        >
+                      </div>
+                      <div
+                        class="p-2 rounded bg-surface-container-low flex flex-col gap-0.5"
+                      >
+                        <span class="text-tertiary font-bold"
+                          >03. Localization</span
+                        >
+                        <span class="text-on-surface-variant"
+                          >Estimating the robot's position and movement</span
+                        >
+                      </div>
+                      <div
+                        class="p-2 rounded bg-surface-container-low flex flex-col gap-0.5"
+                      >
+                        <span class="text-secondary font-bold"
+                          >04. SLAM Algorithm</span
+                        >
+                        <span class="text-on-surface-variant"
+                          >Combining localization and environmental
+                          mapping</span
+                        >
+                      </div>
+                      <div
+                        class="p-2 rounded bg-surface-container-low flex flex-col gap-0.5"
+                      >
+                        <span class="text-primary font-bold"
+                          >05. Environmental Map</span
+                        >
+                        <span class="text-on-surface-variant"
+                          >Generating a representation of the surrounding
+                          environment</span
+                        >
+                      </div>
+                    </div>
+                  </div>
+                  <div
+                    class="p-space-sm rounded-lg bg-surface-container-low flex items-center justify-between text-on-surface-variant font-telemetry-data text-telemetry-data"
+                  >
+                    <span class="flex items-center gap-1.5">
+                      <span class="w-2 h-2 rounded-full bg-primary"></span>
+                      <span>Autonomous Spatial Awareness</span>
+                    </span>
+                    <span class="text-primary font-bold">SLAM Pipeline</span>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. LAB TELEMETRY & HARDWARE WORKBENCH (#lab-telemetry) -->
+        <section
+          class="w-full max-w-[1440px] mx-auto px-margin-mobile md:px-margin py-space-2xl"
+          id="lab-telemetry"
+        >
+          <div class="flex flex-col gap-space-xl">
+            <!-- Section Header -->
+            <div
+              class="flex flex-col md:flex-row md:items-end justify-between gap-space-md"
+            >
+              <div class="flex flex-col gap-space-xs max-w-2xl">
+                <div
+                  class="inline-flex items-center gap-2 font-label-caps text-label-caps uppercase text-secondary tracking-widest"
+                >
+                  <span class="material-symbols-outlined text-[16px]"
+                    >biotech</span
+                  >
+                  <span>Physical Instrumentation &amp; Validation</span>
+                </div>
+                <h2
+                  class="font-headline-lg-mobile sm:font-headline-lg text-headline-lg-mobile sm:text-headline-lg text-on-surface font-bold tracking-tight"
+                >
+                  The Hardware Lab Workbench
+                </h2>
+                <p class="font-body-md text-body-md text-on-surface-variant">
+                  Reliable firmware is not born in pure software emulators. Here
+                  is the bench test rig used to validate board bring-up, signal
+                  integrity, and high-frequency digital decodes.
+                </p>
+              </div>
+              <div
+                class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-container font-telemetry-data text-telemetry-data text-primary w-fit"
+              >
+                <span
+                  class="w-2 h-2 rounded-full bg-primary animate-beacon"
+                ></span>
+                <span>Bench Calibration: NIST Traceable 2024</span>
+              </div>
+            </div>
+
+            <!-- Workbench Gear Grid (transition-shadow avoids fighting GSAP opacity/transform) -->
+            <div
+              class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-space-md"
+              id="lab-gear-grid"
+            >
+              <!-- Gear Item 1 -->
+              <div
+                class="p-space-md rounded-xl bg-surface-container flex flex-col gap-space-sm shadow-sm hover:shadow-md transition-shadow"
+              >
+                <div
+                  class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-primary"
+                >
+                  <span class="material-symbols-outlined text-[22px]"
+                    >analytics</span
+                  >
+                </div>
+                <div>
+                  <span
+                    class="font-label-caps text-label-caps uppercase text-on-surface-variant"
+                    >Oscilloscope</span
+                  >
+                  <h4
+                    class="font-headline-sm text-headline-sm text-on-surface font-semibold mt-0.5"
+                  >
+                    Rigol DS1054Z
+                  </h4>
+                </div>
+                <p
+                  class="font-telemetry-data text-telemetry-data text-on-surface-variant"
+                >
+                  4-Channel 100MHz digital storage oscilloscope. Signal
+                  rise-time validation and jitter capture.
+                </p>
+              </div>
+
+              <!-- Gear Item 2 -->
+              <div
+                class="p-space-md rounded-xl bg-surface-container flex flex-col gap-space-sm shadow-sm hover:shadow-md transition-shadow"
+              >
+                <div
+                  class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-secondary"
+                >
+                  <span class="material-symbols-outlined text-[22px]"
+                    >timeline</span
+                  >
+                </div>
+                <div>
+                  <span
+                    class="font-label-caps text-label-caps uppercase text-on-surface-variant"
+                    >Logic Analyzer</span
+                  >
+                  <h4
+                    class="font-headline-sm text-headline-sm text-on-surface font-semibold mt-0.5"
+                  >
+                    Saleae Logic Pro 16
+                  </h4>
+                </div>
+                <p
+                  class="font-telemetry-data text-telemetry-data text-on-surface-variant"
+                >
+                  500MS/s digital timing analysis for multi-channel SPI, I2C,
+                  CAN, and asynchronous serial streams.
+                </p>
+              </div>
+
+              <!-- Gear Item 3 -->
+              <div
+                class="p-space-md rounded-xl bg-surface-container flex flex-col gap-space-sm shadow-sm hover:shadow-md transition-shadow"
+              >
+                <div
+                  class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-tertiary"
+                >
+                  <span class="material-symbols-outlined text-[22px]"
+                    >hardware</span
+                  >
+                </div>
+                <div>
+                  <span
+                    class="font-label-caps text-label-caps uppercase text-on-surface-variant"
+                    >Soldering &amp; Rework</span
+                  >
+                  <h4
+                    class="font-headline-sm text-headline-sm text-on-surface font-semibold mt-0.5"
+                  >
+                    Hakko FX-888D
+                  </h4>
+                </div>
+                <p
+                  class="font-telemetry-data text-telemetry-data text-on-surface-variant"
+                >
+                  Precision temperature-controlled SMD soldering and 0402
+                  component hot-air rework station.
+                </p>
+              </div>
+
+              <!-- Gear Item 4 -->
+              <div
+                class="p-space-md rounded-xl bg-surface-container flex flex-col gap-space-sm shadow-sm hover:shadow-md transition-shadow"
+              >
+                <div
+                  class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-primary"
+                >
+                  <span class="material-symbols-outlined text-[22px]"
+                    >thermostat</span
+                  >
+                </div>
+                <div>
+                  <span
+                    class="font-label-caps text-label-caps uppercase text-on-surface-variant"
+                    >Thermal Analysis</span
+                  >
+                  <h4
+                    class="font-headline-sm text-headline-sm text-on-surface font-semibold mt-0.5"
+                  >
+                    FLIR E4 Thermal
+                  </h4>
+                </div>
+                <p
+                  class="font-telemetry-data text-telemetry-data text-on-surface-variant"
+                >
+                  PCB hot-spot detection, LDO/Buck-converter thermal
+                  dissipation, and short-circuit localization.
+                </p>
+              </div>
+
+              <!-- Gear Item 5 -->
+              <div
+                class="p-space-md rounded-xl bg-surface-container flex flex-col gap-space-sm shadow-sm hover:shadow-md transition-shadow"
+              >
+                <div
+                  class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-secondary"
+                >
+                  <span class="material-symbols-outlined text-[22px]"
+                    >bug_report</span
+                  >
+                </div>
+                <div>
+                  <span
+                    class="font-label-caps text-label-caps uppercase text-on-surface-variant"
+                    >JTAG Debug Probe</span
+                  >
+                  <h4
+                    class="font-headline-sm text-headline-sm text-on-surface font-semibold mt-0.5"
+                  >
+                    Segger J-Link Ultra+
+                  </h4>
+                </div>
+                <p
+                  class="font-telemetry-data text-telemetry-data text-on-surface-variant"
+                >
+                  High-speed flash download up to 3MB/s and real-time
+                  instruction trace on ARM Cortex microcontrollers.
+                </p>
+              </div>
+            </div>
+
+            <!-- Live Hardware-in-the-Loop (HIL) CI Rig Card -->
+            <div
+              class="p-space-lg rounded-xl bg-surface-container-low shadow-xl flex flex-col lg:flex-row items-center justify-between gap-space-lg"
+            >
+              <div class="flex flex-col gap-space-xs max-w-xl">
+                <div class="flex items-center gap-2">
+                  <span
+                    class="w-2.5 h-2.5 rounded-full bg-primary animate-beacon"
+                  ></span>
+                  <span
+                    class="font-label-caps text-label-caps uppercase text-primary font-bold"
+                    >Automated HIL CI Runner</span
+                  >
+                </div>
+                <h3
+                  class="font-headline-md text-headline-md text-on-surface font-bold"
+                >
+                  Physical Test Rig in Continuous Integration
+                </h3>
+                <p class="font-body-md text-body-md text-on-surface-variant">
+                  Every git push triggers a runner connected to physical STM32
+                  and ESP32 breadboards. Flash memory is rewritten over J-Link,
+                  executing unit tests on bare silicon and streaming assertion
+                  logs back to GitHub Actions.
+                </p>
+              </div>
+
+              <!-- Interactive Runner Telemetry Bar -->
+              <div
+                class="w-full lg:w-auto flex flex-wrap items-center gap-space-md font-telemetry-data text-telemetry-data"
+              >
+                <div
+                  class="p-space-sm rounded-lg bg-surface-container flex flex-col"
+                >
+                  <span class="text-on-surface-variant">LAST FLASH:</span>
+                  <span class="text-primary font-bold">14 mins ago</span>
+                </div>
+                <div
+                  class="p-space-sm rounded-lg bg-surface-container flex flex-col"
+                >
+                  <span class="text-on-surface-variant">TEST SUITE:</span>
+                  <span class="text-secondary font-bold"
+                    >142 Passed / 0 Failed</span
+                  >
+                </div>
+                <div
+                  class="p-space-sm rounded-lg bg-surface-container flex flex-col"
+                >
+                  <span class="text-on-surface-variant">CURRENT DRAW:</span>
+                  <span class="text-tertiary font-bold">18.4 mA @ 3.3V</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. PROFESSIONAL EXPERIENCE & MILESTONES (#experience) -->
+        <section
+          class="w-full bg-surface-container-low py-space-2xl"
+          id="experience"
+        >
+          <div
+            class="max-w-[1440px] mx-auto px-margin-mobile md:px-margin flex flex-col gap-space-2xl"
+          >
+            <!-- Section Header -->
+            <div
+              class="flex flex-col md:flex-row md:items-end justify-between gap-space-md"
+            >
+              <div class="flex flex-col gap-space-xs max-w-2xl">
+                <div
+                  class="inline-flex items-center gap-2 font-label-caps text-label-caps uppercase text-primary tracking-widest"
+                >
+                  <span class="material-symbols-outlined text-[16px]"
+                    >history_edu</span
+                  >
+                  <span>Engineering Trajectory</span>
+                </div>
+                <h2
+                  class="font-headline-lg-mobile sm:font-headline-lg text-headline-lg-mobile sm:text-headline-lg text-on-surface font-bold tracking-tight"
+                >
+                  Professional Experience &amp; Milestones
+                </h2>
+                <p class="font-body-md text-body-md text-on-surface-variant">
+                  Leading firmware architecture and full-stack software
+                  integration for high-concurrency robotics and industrial
+                  autonomy.
+                </p>
+              </div>
+              <div
+                class="flex items-center gap-space-xs font-telemetry-data text-telemetry-data text-on-surface-variant"
+              >
+                <span class="text-primary font-bold">2024 — Present</span>
+                <span>Leadership &amp; Systems Engineering</span>
+              </div>
+            </div>
+
+            <!-- Experience Timeline -->
+            <div
+              class="relative border-l-2 border-surface-container-highest ml-4 md:ml-8 pl-space-md md:pl-space-xl space-y-space-2xl"
+            >
+              <!-- Milestone 1 -->
+              <div class="relative group">
+                <div
+                  class="absolute -left-[calc(1.5rem+5px)] md:-left-[calc(2.5rem+5px)] top-1.5 w-3 h-3 rounded-full bg-primary ring-4 ring-surface-container-low"
+                ></div>
+                <div
+                  class="flex flex-col gap-space-sm p-space-lg rounded-xl bg-surface-container shadow-md"
+                >
+                  <div
+                    class="flex flex-wrap items-center justify-between gap-space-xs"
+                  >
+                    <div>
+                      <h3
+                        class="font-headline-md text-headline-md text-on-surface font-bold"
+                      >
+                        Chief Executive Officer
+                      </h3>
+                      <span
+                        class="font-body-md text-body-md text-primary font-semibold"
+                        >OI Robotics — Student Activity at Obour
+                        Institutes</span
+                      >
+                    </div>
+                    <div
+                      class="flex items-center gap-space-xs font-telemetry-data text-telemetry-data"
+                    >
+                      <span
+                        class="px-2.5 py-1 rounded-full bg-primary-container text-on-primary-container font-semibold"
+                        >3 Sep 2026 — Present</span
+                      >
+                      <span class="text-on-surface-variant"
+                        >Obour Institutes, Egypt</span
+                      >
+                    </div>
+                  </div>
+                  <p class="font-body-md text-body-md text-on-surface-variant">
+                    Leading OI Robotics student activity at Obour Institutes,
+                    overseeing technical teams across embedded systems, robotics
+                    engineering, and software development while directing
+                    workshops, projects, and organizational strategy.
+                  </p>
+                  <div
+                    class="flex flex-wrap gap-2 pt-space-xs font-telemetry-data text-telemetry-data"
+                  >
+                    <span
+                      class="px-2.5 py-1 rounded bg-surface-container-high text-primary"
+                      >Robotics Leadership</span
+                    >
+                    <span
+                      class="px-2.5 py-1 rounded bg-surface-container-high text-secondary"
+                      >Embedded Systems</span
+                    >
+                    <span
+                      class="px-2.5 py-1 rounded bg-surface-container-high text-tertiary"
+                      >Team Management</span
+                    >
+                    <span
+                      class="px-2.5 py-1 rounded bg-surface-container-high text-on-surface"
+                      >Technical Mentorship</span
+                    >
+                  </div>
+                </div>
+              </div>
+
+              <!-- Milestone 2 -->
+              <div class="relative group">
+                <div
+                  class="absolute -left-[calc(1.5rem+5px)] md:-left-[calc(2.5rem+5px)] top-1.5 w-3 h-3 rounded-full bg-secondary ring-4 ring-surface-container-low"
+                ></div>
+                <div
+                  class="flex flex-col gap-space-sm p-space-lg rounded-xl bg-surface-container shadow-md"
+                >
+                  <div
+                    class="flex flex-wrap items-center justify-between gap-space-xs"
+                  >
+                    <div>
+                      <h3
+                        class="font-headline-md text-headline-md text-on-surface font-bold"
+                      >
+                        Former Head of Software Department
+                      </h3>
+                      <span
+                        class="font-body-md text-body-md text-secondary font-semibold"
+                        >Black Horse Advertising</span
+                      >
+                    </div>
+                    <div
+                      class="flex items-center gap-space-xs font-telemetry-data text-telemetry-data"
+                    >
+                      <span
+                        class="px-2.5 py-1 rounded-full bg-surface-container-highest text-secondary font-semibold"
+                        >15 Oct 2024 — 25 Jun 2025</span
+                      >
+                      <span class="text-on-surface-variant"
+                        >6th of October City, Egypt</span
+                      >
+                    </div>
+                  </div>
+                  <p class="font-body-md text-body-md text-on-surface-variant">
+                    Directed the software department at Black Horse Advertising,
+                    managing full-stack web architecture, client software
+                    delivery, and engineering workflows across production
+                    projects.
+                  </p>
+                  <div
+                    class="flex flex-wrap gap-2 pt-space-xs font-telemetry-data text-telemetry-data"
+                  >
+                    <span
+                      class="px-2.5 py-1 rounded bg-surface-container-high text-secondary"
+                      >Software Architecture</span
+                    >
+                    <span
+                      class="px-2.5 py-1 rounded bg-surface-container-high text-on-surface"
+                      >Full-Stack Web</span
+                    >
+                    <span
+                      class="px-2.5 py-1 rounded bg-surface-container-high text-primary"
+                      >Department Leadership</span
+                    >
+                    <span
+                      class="px-2.5 py-1 rounded bg-surface-container-high text-tertiary"
+                      >Project Delivery</span
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. INTERACTIVE TERMINAL & DIRECT CONTACT (#contact) -->
+        <section
+          class="w-full max-w-[1440px] mx-auto px-margin-mobile md:px-margin py-space-2xl"
+          id="contact"
+        >
+          <div class="flex flex-col gap-space-xl">
+            <!-- Section Header -->
+            <div
+              class="flex flex-col md:flex-row md:items-end justify-between gap-space-md"
+            >
+              <div class="flex flex-col gap-space-xs max-w-2xl">
+                <div
+                  class="inline-flex items-center gap-2 font-label-caps text-label-caps uppercase text-secondary tracking-widest"
+                >
+                  <span class="material-symbols-outlined text-[16px]"
+                    >terminal</span
+                  >
+                  <span>Initiate Direct Transmission</span>
+                </div>
+                <h2
+                  class="font-headline-lg-mobile sm:font-headline-lg text-headline-lg-mobile sm:text-headline-lg text-on-surface font-bold tracking-tight"
+                >
+                  Consulting &amp; Project Inquiries
+                </h2>
+                <p class="font-body-md text-body-md text-on-surface-variant">
+                  Currently accepting select full-stack IoT architecture,
+                  bare-metal firmware bring-up, and high-performance Web
+                  dashboard projects.
+                </p>
+              </div>
+              <!-- Availability Badge -->
+              <div
+                class="p-space-sm rounded-xl bg-surface-container-high flex items-center gap-space-sm shadow-sm w-fit"
+              >
+                <span
+                  class="w-3 h-3 rounded-full bg-primary animate-beacon"
+                ></span>
+                <div class="flex flex-col">
+                  <span
+                    class="font-label-caps text-label-caps uppercase text-primary font-bold"
+                    >Open for Projects &amp; Contracts</span
+                  >
+                  <span
+                    class="font-telemetry-data text-telemetry-data text-on-surface-variant"
+                    >Response Time: &lt; 24h</span
+                  >
+                </div>
+              </div>
+            </div>
+
+            <!-- Contact Grid: Interactive Terminal Emulator + Direct Form -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+              <!-- Interactive CLI Terminal Simulator (Left 5 Cols) -->
+              <div
+                class="lg:col-span-5 rounded-xl bg-surface-container-lowest p-space-md shadow-xl flex flex-col justify-between font-code-terminal text-code-terminal"
+              >
+                <div class="flex flex-col gap-space-sm">
+                  <div
+                    class="flex items-center justify-between pb-space-xs border-b border-surface-container-high text-telemetry-data"
+                  >
+                    <div class="flex items-center gap-1.5">
+                      <span
+                        class="w-2.5 h-2.5 rounded-full bg-error inline-block"
+                      ></span>
+                      <span
+                        class="w-2.5 h-2.5 rounded-full bg-tertiary inline-block"
+                      ></span>
+                      <span
+                        class="w-2.5 h-2.5 rounded-full bg-primary inline-block"
+                      ></span>
+                      <span class="text-on-surface-variant ml-2"
+                        >mazen@siliconcode:~</span
+                      >
+                    </div>
+                    <span class="text-primary font-bold">PTY_ONLINE</span>
+                  </div>
+                  <!-- Terminal Output History Container -->
+                  <div
+                    class="h-64 overflow-y-auto space-y-2 text-telemetry-data pr-1 text-on-surface-variant"
+                    id="cli-history"
+                  >
+                    <div>
+                      Type <span class="text-primary font-bold">'help'</span> to
+                      see available commands or click quick prompts below.
+                    </div>
+                    <div class="text-secondary">
+                      &gt; welcome to the interactive hardware-software prompt.
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Quick Terminal Command Pills -->
+                <div class="flex flex-col gap-space-xs pt-space-sm">
+                  <div
+                    class="flex flex-wrap gap-1 font-telemetry-data text-telemetry-data"
+                  >
+                    <button
+                      class="cli-quick-btn px-2 py-1 rounded bg-surface-container text-primary hover:bg-surface-container-high transition-colors"
+                      data-cmd="projects"
+                      type="button"
+                    >
+                      projects
+                    </button>
+                    <button
+                      class="cli-quick-btn px-2 py-1 rounded bg-surface-container text-secondary hover:bg-surface-container-high transition-colors"
+                      data-cmd="skills"
+                      type="button"
+                    >
+                      skills
+                    </button>
+                    <button
+                      class="cli-quick-btn px-2 py-1 rounded bg-surface-container text-tertiary hover:bg-surface-container-high transition-colors"
+                      data-cmd="experience"
+                      type="button"
+                    >
+                      experience
+                    </button>
+                    <button
+                      class="cli-quick-btn px-2 py-1 rounded bg-surface-container text-on-surface-variant hover:bg-surface-container-high transition-colors"
+                      data-cmd="contact"
+                      type="button"
+                    >
+                      contact
+                    </button>
+                    <button
+                      class="cli-quick-btn px-2 py-1 rounded bg-surface-container text-on-surface-variant hover:bg-surface-container-high transition-colors"
+                      data-cmd="clear"
+                      type="button"
+                    >
+                      clear
+                    </button>
+                  </div>
+                  <!-- Terminal Input Prompt -->
+                  <div
+                    class="flex items-center gap-2 bg-surface p-2 rounded-lg"
+                  >
+                    <span class="text-primary font-bold">❯</span>
+                    <input
+                      class="bg-transparent border-0 text-on-surface focus:outline-none w-full font-code-terminal text-code-terminal"
+                      id="cli-input"
+                      placeholder="Type a command (e.g. 'help')..."
+                      type="text"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Direct Architectural Project Request Form (Right 7 Cols) -->
+              <div
+                class="lg:col-span-7 rounded-xl bg-surface-container p-space-lg md:p-space-xl shadow-xl flex flex-col gap-space-md"
+              >
+                <div>
+                  <h3
+                    class="font-headline-md text-headline-md text-on-surface font-bold"
+                  >
+                    Send Direct Specification
+                  </h3>
+                  <p
+                    class="font-body-md text-body-md text-on-surface-variant mt-1"
+                  >
+                    Provide project constraints, target MCU family, or cloud
+                    pipeline requirements.
+                  </p>
+                </div>
+                <form class="space-y-space-md" id="contact-form">
+                  <!-- Project Scope Chips -->
+                  <div class="flex flex-col gap-1.5">
+                    <label
+                      class="font-label-caps text-label-caps uppercase text-on-surface-variant"
+                      >Project Scope</label
+                    >
+                    <div class="flex flex-wrap gap-2">
+                      <label
+                        class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-container-low cursor-pointer hover:bg-surface-container-high transition-colors text-body-sm font-telemetry-data text-telemetry-data"
+                      >
+                        <input
+                          checked=""
+                          class="accent-primary"
+                          name="scope"
+                          type="radio"
+                          value="firmware"
+                        />
+                        <span>Bare-Metal Firmware</span>
+                      </label>
+                      <label
+                        class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-container-low cursor-pointer hover:bg-surface-container-high transition-colors text-body-sm font-telemetry-data text-telemetry-data"
+                      >
+                        <input
+                          class="accent-primary"
+                          name="scope"
+                          type="radio"
+                          value="fullstack"
+                        />
+                        <span>End-to-End IoT • Cloud</span>
+                      </label>
+                      <label
+                        class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-container-low cursor-pointer hover:bg-surface-container-high transition-colors text-body-sm font-telemetry-data text-telemetry-data"
+                      >
+                        <input
+                          class="accent-primary"
+                          name="scope"
+                          type="radio"
+                          value="webapp"
+                        />
+                        <span>High-Scale Telemetry UI</span>
+                      </label>
+                      <label
+                        class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-container-low cursor-pointer hover:bg-surface-container-high transition-colors text-body-sm font-telemetry-data text-telemetry-data"
+                      >
+                        <input
+                          class="accent-primary"
+                          name="scope"
+                          type="radio"
+                          value="consulting"
+                        />
+                        <span>Architecture Advisory</span>
+                      </label>
+                    </div>
+                  </div>
+
+                  <!-- Name & Email -->
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md">
+                    <div class="flex flex-col gap-1">
+                      <label
+                        class="font-label-caps text-label-caps uppercase text-on-surface-variant"
+                        for="contact-name"
+                        >Your Name / Organization</label
+                      >
+                      <input
+                        class="px-3 py-2.5 rounded-lg bg-surface-container-low text-on-surface font-body-md border-0 focus:ring-2 focus:ring-primary focus:outline-none"
+                        id="contact-name"
+                        placeholder="Your Name / Organization"
+                        required=""
+                        type="text"
+                      />
+                    </div>
+                    <div class="flex flex-col gap-1">
+                      <label
+                        class="font-label-caps text-label-caps uppercase text-on-surface-variant"
+                        for="contact-email"
+                        >Direct Email</label
+                      >
+                      <input
+                        class="px-3 py-2.5 rounded-lg bg-surface-container-low text-on-surface font-body-md border-0 focus:ring-2 focus:ring-primary focus:outline-none"
+                        id="contact-email"
+                        placeholder="you@company.com"
+                        required=""
+                        type="email"
+                      />
+                    </div>
+                  </div>
+
+                  <!-- Target Silicon / Stack -->
+                  <div class="flex flex-col gap-1">
+                    <label
+                      class="font-label-caps text-label-caps uppercase text-on-surface-variant"
+                      for="contact-target"
+                      >Target Silicon / Stack</label
+                    >
+                    <input
+                      class="px-3 py-2.5 rounded-lg bg-surface-container-low text-on-surface font-body-md border-0 focus:ring-2 focus:ring-primary focus:outline-none"
+                      id="contact-target"
+                      placeholder="e.g. STM32H7 + AWS IoT Core"
+                      type="text"
+                    />
+                  </div>
+
+                  <!-- Message Area -->
+                  <div class="flex flex-col gap-1">
+                    <label
+                      class="font-label-caps text-label-caps uppercase text-on-surface-variant"
+                      for="contact-message"
+                      >Project Parameters &amp; Requirements</label
+                    >
+                    <textarea
+                      class="px-3 py-2.5 rounded-lg bg-surface-container-low text-on-surface font-body-md border-0 focus:ring-2 focus:ring-primary focus:outline-none"
+                      id="contact-message"
+                      placeholder="Outline your system latency limits, communication protocols, target timeline, or board constraints..."
+                      required=""
+                      rows="4"
+                    ></textarea>
+                  </div>
+
+                  <!-- Submit Button & Feedback Status -->
+                  <div
+                    class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm pt-space-xs"
+                  >
+                    <button
+                      class="inline-flex items-center justify-center gap-2 px-space-lg py-3 rounded-lg bg-primary text-surface font-headline-sm text-headline-sm font-semibold shadow-[0_0_20px_rgba(78,222,163,0.3)] hover:bg-primary-fixed transition-all"
+                      type="submit"
+                    >
+                      <span class="material-symbols-outlined text-[20px]"
+                        >send</span
+                      >
+                      <span>Transmit Specification</span>
+                    </button>
+                    <div
+                      class="flex items-center gap-space-xs font-telemetry-data text-telemetry-data text-on-surface-variant"
+                    >
+                      <span
+                        class="material-symbols-outlined text-[16px] text-primary"
+                        >lock</span
+                      >
+                      <span>Direct dispatch to sharakymazen@gmail.com</span>
+                    </div>
+                  </div>
+
+                  <!-- Submission confirmation message -->
+                  <div
+                    class="hidden p-space-sm rounded-lg bg-surface-container-low text-primary font-telemetry-data text-telemetry-data flex flex-wrap items-center justify-between gap-2"
+                    id="form-feedback"
+                  >
+                    <span class="flex items-center gap-2">
+                      <span class="material-symbols-outlined text-[18px]"
+                        >check_circle</span
+                      >
+                      <span
+                        >Specification formatted and launching your mail client.
+                        If it did not open automatically, click the link on the
+                        right.</span
+                      >
+                    </span>
+                    <a
+                      class="underline text-secondary hover:text-secondary-fixed font-semibold"
+                      href="mailto:sharakymazen@gmail.com"
+                      id="form-mailto-link"
+                      >Open in Email Client</a
+                    >
+                  </div>
+                </form>
+              </div>
+            </div>
+
+            <!-- Quick Contact Info Strip -->
+            <div
+              class="flex flex-wrap items-center justify-between gap-space-md p-space-md rounded-xl bg-surface-container-lowest text-on-surface-variant font-telemetry-data text-telemetry-data"
+            >
+              <div class="flex flex-wrap items-center gap-space-lg">
+                <a
+                  class="flex items-center gap-1.5 text-on-surface hover:text-primary transition-colors"
+                  href="mailto:sharakymazen@gmail.com"
+                >
+                  <span
+                    class="material-symbols-outlined text-[16px] text-primary"
+                    >mail</span
+                  >
+                  <span>sharakymazen@gmail.com</span>
+                </a>
+                <a
+                  class="flex items-center gap-1.5 text-on-surface hover:text-secondary transition-colors"
+                  href="tel:+201125300621"
+                >
+                  <span
+                    class="material-symbols-outlined text-[16px] text-secondary"
+                    >call</span
+                  >
+                  <span>+201125300621</span>
+                </a>
+                <span class="flex items-center gap-1.5">
+                  <span
+                    class="material-symbols-outlined text-[16px] text-tertiary"
+                    >location_on</span
+                  >
+                  <span>Zagazig - Sharqia - Egypt (UTC+2)</span>
+                </span>
+              </div>
+              <div class="flex items-center gap-space-sm">
+                <span class="text-primary font-bold">READY FOR DEPLOYMENT</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- GSAP & ScrollTrigger Animations -->
+      <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+
+      <!-- Inline JavaScript for Terminal Simulator, Dynamic Log Output, Filter Tabs, Scroll-Spy & Safe GSAP -->
+      <script>
+        (function () {
+          // 1. Interactive Skills Filter Tabs
+          const tabBtns = document.querySelectorAll(".matrix-tab-btn");
+          const skillCards = document.querySelectorAll(".skill-card");
+
+          tabBtns.forEach((btn) => {
+            btn.addEventListener("click", () => {
+              tabBtns.forEach((b) => {
+                b.classList.remove(
+                  "bg-primary-container",
+                  "text-on-primary-container",
+                  "font-semibold",
+                );
+                b.classList.add("text-on-surface-variant");
+              });
+              btn.classList.add(
+                "bg-primary-container",
+                "text-on-primary-container",
+                "font-semibold",
+              );
+              btn.classList.remove("text-on-surface-variant");
+
+              const filter = btn.getAttribute("data-tab");
+              const visibleCards = [];
+              skillCards.forEach((card) => {
+                if (
+                  filter === "all" ||
+                  card.getAttribute("data-category") === filter
+                ) {
+                  card.style.display = "flex";
+                  visibleCards.push(card);
+                } else {
+                  card.style.display = "none";
+                }
+              });
+
+              if (
+                window.gsap &&
+                !window.matchMedia("(prefers-reduced-motion: reduce)")
+                  .matches &&
+                visibleCards.length
+              ) {
+                gsap.fromTo(
+                  visibleCards,
+                  { y: 16, opacity: 0 },
+                  {
+                    y: 0,
+                    opacity: 1,
+                    duration: 0.4,
+                    stagger: 0.06,
+                    ease: "power2.out",
+                    clearProps: "transform,opacity",
+                  },
+                );
+              }
+            });
+          });
+
+          // 2. Interactive Terminal Simulator
+          const cliInput = document.getElementById("cli-input");
+          const cliHistory = document.getElementById("cli-history");
+          const quickBtns = document.querySelectorAll(".cli-quick-btn");
+
+          const commands = {
+            help: "Available commands: 'help', 'projects', 'experience', 'skills', 'specs', 'contact', 'clear'",
+            projects:
+              "01. BCI Wheelchair | 02. Smart Garden Tower | 03. NeuroSync | 04. LiDAR Surveying Robot",
+            experience:
+              "CEO @ OI Robotics (Obour Institutes, 3 Sep 2026 — Present)\nFormer Head of Software Dept @ Black Horse Advertising (15 Oct 2024 — 25 Jun 2025)",
+            skills:
+              "Bare-Metal: C99, C++, Rust (no_std), FreeRTOS, Zephyr\nWeb: Next.js 14, TypeScript, Go, WebSockets, TimescaleDB",
+            specs:
+              "Rigol DS1054Z, Saleae Logic Pro 16, J-Link Ultra+, Hakko FX-888D, FLIR E4\nTargets: STM32H7, nRF5340, ESP32-S3",
+            contact:
+              "Email: sharakymazen@gmail.com | Phone: +201125300621 | Location: Zagazig - Sharqia - Egypt",
+          };
+
+          function runCommand(cmd) {
+            const cleanCmd = cmd.trim().toLowerCase();
+            if (!cleanCmd) return;
+
+            const userRow = document.createElement("div");
+            const promptEl = document.createElement("span");
+            promptEl.className = "text-primary font-bold";
+            promptEl.textContent = "❯ ";
+            const cmdEl = document.createElement("span");
+            cmdEl.className = "text-on-surface font-semibold";
+            cmdEl.textContent = cleanCmd;
+            userRow.appendChild(promptEl);
+            userRow.appendChild(cmdEl);
+            cliHistory.appendChild(userRow);
+
+            if (cleanCmd === "clear") {
+              cliHistory.innerHTML = "";
+              return;
+            }
+
+            const resRow = document.createElement("div");
+            if (commands[cleanCmd]) {
+              resRow.className = "text-secondary whitespace-pre-line";
+              resRow.textContent = commands[cleanCmd];
+            } else {
+              resRow.className = "text-error";
+              resRow.textContent = `zsh: command not found: ${cleanCmd}. Type 'help' for valid commands.`;
+            }
+            cliHistory.appendChild(resRow);
+            cliHistory.scrollTop = cliHistory.scrollHeight;
+          }
+
+          if (cliInput) {
+            cliInput.addEventListener("keydown", (e) => {
+              if (e.key === "Enter") {
+                runCommand(cliInput.value);
+                cliInput.value = "";
+              }
+            });
+          }
+
+          quickBtns.forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const cmd = btn.getAttribute("data-cmd");
+              runCommand(cmd);
+            });
+          });
+
+          // 3. Serial Console Stream Auto-Scroll / Live Activity Simulation
+          const streamConsole = document.getElementById("hero-stream-console");
+          if (streamConsole) {
+            const sampleLogs = [
+              "<span class='text-primary font-bold'>[00:00:01.042]</span> <span class='text-secondary'>adc_irq:</span> conversion complete, 8 samples flushed to DMA buffer",
+              "<span class='text-primary font-bold'>[00:00:01.210]</span> <span class='text-tertiary'>can_bus:</span> RX msg 0x18FEF100 DLC=8 status=ACK",
+              "<span class='text-primary font-bold'>[00:00:01.350]</span> <span class='text-primary'>ble_gatt:</span> Notify payload length 64B &rarr; Client UUID 0x2A19",
+              "<span class='text-primary font-bold'>[00:00:01.488]</span> <span class='text-secondary'>ws_server:</span> Pushed snapshot to Next.js dashboard latency: 5.4ms",
+            ];
+            let logIndex = 0;
+            setInterval(() => {
+              if (streamConsole.children.length > 25) {
+                streamConsole.removeChild(streamConsole.firstElementChild);
+              }
+              const logItem = document.createElement("div");
+              logItem.className = "text-on-surface-variant";
+              logItem.innerHTML = sampleLogs[logIndex % sampleLogs.length];
+              streamConsole.appendChild(logItem);
+              streamConsole.scrollTop = streamConsole.scrollHeight;
+              logIndex++;
+            }, 3500);
+          }
+
+          // 4. Header Navigation Active State, Scroll-Spy, Mobile Drawer & Terminal Shortcut
+          const mainNavLinks = document.querySelectorAll("#main-nav a");
+          const mobileNavLinks = document.querySelectorAll(".mobile-nav-link");
+          const activeClasses = [
+            "bg-primary-container",
+            "text-on-primary-container",
+            "font-semibold",
+            "shadow-[0_0_12px_rgba(78,222,163,0.35)]",
+          ];
+          const inactiveClasses = [
+            "text-on-surface-variant",
+            "font-code-terminal",
+            "text-code-terminal",
+            "hover:bg-surface-container-high",
+            "hover:text-on-surface",
+          ];
+
+          function setActiveNav(id) {
+            mainNavLinks.forEach((link) => {
+              const isMatch = link.getAttribute("data-path") === id;
+              link.toggleAttribute("aria-current", isMatch);
+              link.classList.remove(
+                ...(isMatch ? inactiveClasses : activeClasses),
+              );
+              link.classList.add(
+                ...(isMatch ? activeClasses : inactiveClasses),
+              );
+            });
+            mobileNavLinks.forEach((link) => {
+              const isMatch = link.getAttribute("data-path") === id;
+              link.toggleAttribute("aria-current", isMatch);
+              if (isMatch) {
+                link.classList.add(
+                  "bg-primary-container",
+                  "text-on-primary-container",
+                  "font-semibold",
+                );
+                link.classList.remove(
+                  "text-on-surface-variant",
+                  "hover:bg-surface-container-high",
+                  "hover:text-on-surface",
+                );
+              } else {
+                link.classList.remove(
+                  "bg-primary-container",
+                  "text-on-primary-container",
+                  "font-semibold",
+                );
+                link.classList.add(
+                  "text-on-surface-variant",
+                  "hover:bg-surface-container-high",
+                  "hover:text-on-surface",
+                );
+              }
+            });
+          }
+
+          const trackedSections = [
+            "overview",
+            "skills-matrix",
+            "projects",
+            "lab-telemetry",
+            "experience",
+            "contact",
+          ]
+            .map((id) => document.getElementById(id))
+            .filter(Boolean);
+
+          if ("IntersectionObserver" in window && trackedSections.length) {
+            const navObserver = new IntersectionObserver(
+              (entries) => {
+                entries.forEach((entry) => {
+                  if (entry.isIntersecting) {
+                    setActiveNav(entry.target.id);
+                  }
+                });
+              },
+              { rootMargin: "-35% 0px -55% 0px" },
+            );
+
+            trackedSections.forEach((sec) => navObserver.observe(sec));
+          }
+
+          const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+          const mobileMenuIcon = document.getElementById("mobile-menu-icon");
+          const mobileNav = document.getElementById("mobile-nav");
+
+          if (mobileMenuBtn && mobileNav) {
+            mobileMenuBtn.addEventListener("click", () => {
+              const isHidden = mobileNav.classList.toggle("hidden");
+              mobileMenuBtn.setAttribute("aria-expanded", String(!isHidden));
+              if (mobileMenuIcon) {
+                mobileMenuIcon.textContent = isHidden ? "menu" : "close";
+              }
+            });
+
+            mobileNavLinks.forEach((link) => {
+              link.addEventListener("click", () => {
+                mobileNav.classList.add("hidden");
+                mobileMenuBtn.setAttribute("aria-expanded", "false");
+                if (mobileMenuIcon) mobileMenuIcon.textContent = "menu";
+              });
+            });
+          }
+
+          const headerTerminalBtn = document.getElementById(
+            "header-terminal-btn",
+          );
+          if (headerTerminalBtn) {
+            headerTerminalBtn.addEventListener("click", () => {
+              const contactSection = document.getElementById("contact");
+              if (contactSection)
+                contactSection.scrollIntoView({ behavior: "smooth" });
+              if (cliInput) setTimeout(() => cliInput.focus(), 350);
+            });
+          }
+
+          // 4b. Contact Form Mailto Composition & Direct Launch
+          const contactForm = document.getElementById("contact-form");
+          const formFeedback = document.getElementById("form-feedback");
+          const formMailto = document.getElementById("form-mailto-link");
+          if (contactForm && formFeedback) {
+            contactForm.addEventListener("submit", (e) => {
+              e.preventDefault();
+              const scope =
+                contactForm.querySelector('input[name="scope"]:checked')
+                  ?.value || "inquiry";
+              const name =
+                document.getElementById("contact-name")?.value.trim() || "";
+              const email =
+                document.getElementById("contact-email")?.value.trim() || "";
+              const target =
+                document.getElementById("contact-target")?.value.trim() ||
+                "N/A";
+              const message =
+                document.getElementById("contact-message")?.value.trim() || "";
+
+              const subject = encodeURIComponent(
+                `[Portfolio ${scope}] Inquiry from ${name}`,
+              );
+              const body = encodeURIComponent(
+                `Name/Org: ${name}\nEmail: ${email}\nScope: ${scope}\nTarget Silicon/Stack: ${target}\n\n${message}`,
+              );
+              const mailtoHref = `mailto:sharakymazen@gmail.com?subject=${subject}&body=${body}`;
+
+              if (formMailto) formMailto.href = mailtoHref;
+              formFeedback.classList.remove("hidden");
+              window.location.href = mailtoHref;
+            });
+          }
+
+          // 5. Hardened GSAP + ScrollTrigger Animations (never locks sections at opacity: 0)
+          if (
+            window.gsap &&
+            window.ScrollTrigger &&
+            !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          ) {
+            gsap.registerPlugin(ScrollTrigger);
+
+            // Ambient hero glow subtle breathing motion
+            const heroGlow = document.querySelector(
+              "main > div > .relative > .absolute",
+            );
+            if (heroGlow) {
+              gsap.to(heroGlow, {
+                y: 18,
+                scale: 1.04,
+                duration: 5,
+                repeat: -1,
+                yoyo: true,
+                ease: "sine.inOut",
+              });
+            }
+
+            // Header & Hero entrance
+            gsap.fromTo(
+              "header",
+              { y: -16, opacity: 0 },
+              {
+                y: 0,
+                opacity: 1,
+                duration: 0.6,
+                ease: "power3.out",
+                clearProps: "transform,opacity",
+              },
+            );
+
+            const heroTl = gsap.timeline({ defaults: { ease: "power3.out" } });
+            heroTl
+              .fromTo(
+                "#overview > div:first-child",
+                { y: 16, opacity: 0 },
+                {
+                  y: 0,
+                  opacity: 1,
+                  duration: 0.5,
+                  clearProps: "transform,opacity",
+                },
+              )
+              .fromTo(
+                "#overview .xl\\:col-span-7 > *",
+                { y: 22, opacity: 0 },
+                {
+                  y: 0,
+                  opacity: 1,
+                  duration: 0.6,
+                  stagger: 0.08,
+                  clearProps: "transform,opacity",
+                },
+                "-=0.3",
+              )
+              .fromTo(
+                "#overview .xl\\:col-span-5",
+                { y: 26, opacity: 0 },
+                {
+                  y: 0,
+                  opacity: 1,
+                  duration: 0.7,
+                  clearProps: "transform,opacity",
+                },
+                "-=0.45",
+              );
+
+            // Dual-Discipline Pillar Cards
+            const disciplineCards = document.querySelectorAll(
+              "#discipline-cards > div",
+            );
+            if (disciplineCards.length) {
+              gsap.fromTo(
+                disciplineCards,
+                { y: 28, opacity: 0 },
+                {
+                  scrollTrigger: {
+                    trigger: "#disciplines",
+                    start: "top 85%",
+                    once: true,
+                  },
+                  y: 0,
+                  opacity: 1,
+                  duration: 0.65,
+                  stagger: 0.12,
+                  ease: "power3.out",
+                  immediateRender: false,
+                  clearProps: "transform,opacity",
+                },
+              );
+            }
+
+            // Skills Matrix cards & progress bars
+            const matrixCards = document.querySelectorAll(
+              "#skills-cards-container .skill-card",
+            );
+            if (matrixCards.length) {
+              gsap.fromTo(
+                matrixCards,
+                { y: 26, opacity: 0 },
+                {
+                  scrollTrigger: {
+                    trigger: "#skills-cards-container",
+                    start: "top 84%",
+                    once: true,
+                  },
+                  y: 0,
+                  opacity: 1,
+                  duration: 0.6,
+                  stagger: 0.08,
+                  ease: "power3.out",
+                  immediateRender: false,
+                  clearProps: "transform,opacity",
+                },
+              );
+            }
+
+            const skillBars = document.querySelectorAll(
+              '#skills-cards-container .h-full[style*="width"]',
+            );
+            if (skillBars.length) {
+              gsap.fromTo(
+                skillBars,
+                { scaleX: 0 },
+                {
+                  scrollTrigger: {
+                    trigger: "#skills-cards-container",
+                    start: "top 82%",
+                    once: true,
+                  },
+                  scaleX: 1,
+                  transformOrigin: "left center",
+                  duration: 0.9,
+                  stagger: 0.03,
+                  ease: "power2.out",
+                  immediateRender: false,
+                  clearProps: "transform",
+                },
+              );
+            }
+
+            // Featured Systems Case Studies
+            document.querySelectorAll("#projects article").forEach((card) => {
+              gsap.fromTo(
+                card,
+                { y: 32, opacity: 0 },
+                {
+                  scrollTrigger: {
+                    trigger: card,
+                    start: "top 85%",
+                    once: true,
+                  },
+                  y: 0,
+                  opacity: 1,
+                  duration: 0.7,
+                  ease: "power3.out",
+                  immediateRender: false,
+                  clearProps: "transform,opacity",
+                },
+              );
+
+              const archSteps = card.querySelectorAll(
+                ".xl\\:w-5\\/12 .space-y-2 > div",
+              );
+              if (archSteps.length) {
+                gsap.fromTo(
+                  archSteps,
+                  { x: 16, opacity: 0 },
+                  {
+                    scrollTrigger: {
+                      trigger: card,
+                      start: "top 80%",
+                      once: true,
+                    },
+                    x: 0,
+                    opacity: 1,
+                    duration: 0.45,
+                    stagger: 0.07,
+                    delay: 0.15,
+                    ease: "power2.out",
+                    immediateRender: false,
+                    clearProps: "transform,opacity",
+                  },
+                );
+              }
+            });
+
+            // EEG Waveform draw animation in Case 01
+            const eegWave = document.querySelector(
+              "#projects article svg path:last-child",
+            );
+            if (eegWave && typeof eegWave.getTotalLength === "function") {
+              const len = eegWave.getTotalLength();
+              gsap.set(eegWave, {
+                strokeDasharray: len,
+                strokeDashoffset: len,
+              });
+              gsap.to(eegWave, {
+                scrollTrigger: {
+                  trigger: eegWave,
+                  start: "top 90%",
+                  once: true,
+                },
+                strokeDashoffset: 0,
+                duration: 1.4,
+                ease: "power2.inOut",
+              });
+            }
+
+            // Lab Telemetry Workbench
+            const labGear = document.querySelectorAll("#lab-gear-grid > div");
+            if (labGear.length) {
+              gsap.fromTo(
+                labGear,
+                { y: 24, opacity: 0 },
+                {
+                  scrollTrigger: {
+                    trigger: "#lab-telemetry",
+                    start: "top 85%",
+                    once: true,
+                  },
+                  y: 0,
+                  opacity: 1,
+                  duration: 0.55,
+                  stagger: 0.08,
+                  ease: "power3.out",
+                  immediateRender: false,
+                  clearProps: "transform,opacity",
+                },
+              );
+            }
+
+            // Experience Timeline milestones
+            const milestones = document.querySelectorAll(
+              "#experience .relative.group",
+            );
+            if (milestones.length) {
+              gsap.fromTo(
+                milestones,
+                { x: -24, opacity: 0 },
+                {
+                  scrollTrigger: {
+                    trigger: "#experience .relative.border-l-2",
+                    start: "top 85%",
+                    once: true,
+                  },
+                  x: 0,
+                  opacity: 1,
+                  duration: 0.65,
+                  stagger: 0.16,
+                  ease: "power3.out",
+                  immediateRender: false,
+                  clearProps: "transform,opacity",
+                },
+              );
+            }
+
+            // Contact Terminal & Form
+            const contactCols = document.querySelectorAll(
+              "#contact .lg\\:col-span-5, #contact .lg\\:col-span-7",
+            );
+            if (contactCols.length) {
+              gsap.fromTo(
+                contactCols,
+                { y: 26, opacity: 0 },
+                {
+                  scrollTrigger: {
+                    trigger: "#contact .grid",
+                    start: "top 85%",
+                    once: true,
+                  },
+                  y: 0,
+                  opacity: 1,
+                  duration: 0.65,
+                  stagger: 0.14,
+                  ease: "power3.out",
+                  immediateRender: false,
+                  clearProps: "transform,opacity",
+                },
+              );
+            }
+
+            // Refresh ScrollTrigger positions once Tailwind CDN & Google Fonts finish layout
+            window.addEventListener("load", () => {
+              ScrollTrigger.refresh();
+            });
+            setTimeout(() => {
+              ScrollTrigger.refresh();
+            }, 300);
+          }
+        })();
+      </script>
+    </main>
+
+    <footer
+      class="w-full bg-surface-container-lowest py-space-xl shadow-[0_-1px_12px_rgba(0,0,0,0.3)]"
+    >
+      <div
+        class="max-w-[1440px] mx-auto px-margin-mobile md:px-margin flex flex-col md:flex-row items-center justify-between gap-space-lg"
+      >
+        <div
+          class="flex flex-wrap items-center gap-space-md font-telemetry-data text-telemetry-data text-on-surface-variant"
+        >
+          <span class="flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-primary animate-beacon"></span>
+            <span class="text-primary font-bold">SYS_UPTIME:</span> 99.98%
+          </span>
+          <span class="text-outline-variant">|</span>
+          <span class="flex items-center gap-1">
+            <span class="material-symbols-outlined text-[14px]">commit</span
+            >rev: <span class="text-secondary font-code-terminal">f48b9c2</span>
+          </span>
+          <span class="text-outline-variant">|</span>
+          <a
+            class="text-on-surface-variant hover:text-primary transition-colors flex items-center gap-1"
+            href="#lab-telemetry"
+          >
+            <span class="material-symbols-outlined text-[14px]">memory</span
+            >Hardware Specs &amp; Pinouts
+          </a>
+        </div>
+        <div class="flex items-center gap-space-lg">
+          <div class="flex items-center gap-space-sm">
+            <a
+              aria-label="Interactive Terminal"
+              class="text-on-surface-variant hover:text-on-surface transition-colors"
+              href="#contact"
+            >
+              <span class="material-symbols-outlined text-[18px]"
+                >terminal</span
+              >
+            </a>
+            <a
+              aria-label="System Architecture"
+              class="text-on-surface-variant hover:text-on-surface transition-colors"
+              href="#projects"
+            >
+              <span class="material-symbols-outlined text-[18px]">schema</span>
+            </a>
+            <a
+              aria-label="Contact Mailbox"
+              class="text-on-surface-variant hover:text-on-surface transition-colors"
+              href="mailto:sharakymazen@gmail.com"
+            >
+              <span class="material-symbols-outlined text-[18px]"
+                >alternate_email</span
+              >
+            </a>
+          </div>
+          <span
+            class="font-telemetry-data text-telemetry-data text-on-surface-variant"
+            >© 2026 Mazen Sharaki. All systems operational.</span
+          >
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
